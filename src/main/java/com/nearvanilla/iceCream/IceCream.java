@@ -24,6 +24,7 @@ import com.nearvanilla.iceCream.modules.playerHeadDrops.PlayerHeadDropsModule;
 import com.nearvanilla.iceCream.modules.playerSeen.PlayerSeenModule;
 import com.nearvanilla.iceCream.modules.playerStatus.PlayerStatusModule;
 import com.nearvanilla.iceCream.modules.readOnlyLectern.ReadOnlyLecternModule;
+import com.nearvanilla.iceCream.modules.silenceMobs.SilenceMobsModule;
 import com.nearvanilla.iceCream.modules.spectator.SpectatorModule;
 import com.nearvanilla.iceCream.modules.staffMode.StaffModeModule;
 import com.nearvanilla.iceCream.modules.trialVaultReset.TrialVaultResetModule;
@@ -80,6 +81,7 @@ public final class IceCream extends JavaPlugin {
   private final PlayerHeadDropsModule playerHeadDropsModule = new PlayerHeadDropsModule();
   private final PersistentHeadsModule persistentHeadsModule = new PersistentHeadsModule();
   private final CoordinatesHudModule coordinatesHudModule = new CoordinatesHudModule();
+  private final SilenceMobsModule silenceMobsModule = new SilenceMobsModule();
   private final isSlimeChunkModule isSlimeChunkModule = new isSlimeChunkModule();
   private final WanderfulModule wanderfulModule = new WanderfulModule();
   private final WanderingTradesModule wanderingTradesModule = new WanderingTradesModule();
@@ -125,6 +127,7 @@ public final class IceCream extends JavaPlugin {
     playerHeadDropsModule.register();
     persistentHeadsModule.register();
     coordinatesHudModule.register();
+    silenceMobsModule.register();
     isSlimeChunkModule.register();
     wanderfulModule.register();
     wanderingTradesModule.register();
@@ -157,6 +160,7 @@ public final class IceCream extends JavaPlugin {
     unregister("onePlayerSleepModule", () -> onePlayerSleepModule.unregister());
     unregister("persistentHeadsModule", () -> persistentHeadsModule.unregister());
     unregister("coordinatesHudModule", () -> coordinatesHudModule.unregister());
+    unregister("silenceMobsModule", () -> silenceMobsModule.unregister());
     unregister("spectatorModule", () -> spectatorModule.unregister());
     unregister("worldTourModule", () -> worldTourModule.unregister());
     unregister("wanderingTradesModule", () -> wanderingTradesModule.unregister());

@@ -9,7 +9,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -22,18 +21,19 @@ import org.bukkit.scoreboard.Team;
  * Source: https://github.com/MC-Machinations/PaperTweaks
  * Original files: me.machinemaker.papertweaks.modules.hermitcraft.tag.TagManager, PlayerListener
  *   and Commands
- * Adaptations: players can opt out, "it" is shown again when the player logs back in, and a reset
- *   also reaches players who are offline.
+ * Adaptations: players can opt out, there is no tag item (any melee hit by whoever is "it" passes it
+ *   on), "it" is shown again when the player logs back in, and a reset also reaches players who are
+ *   offline.
  */
 /**
- * The rules of the tag game. Whoever is "it" hits another player with the tag item to make them
- * "it" instead. Players are in the game by default and can opt out, after which they cannot be
- * tagged or tag anyone.
+ * The rules of the tag game. Whoever is "it" hits another player in melee, with anything or an
+ * empty hand, to make them "it" instead. Players are in the game by default and can opt out, after
+ * which they cannot be tagged or tag anyone.
  *
- * <p>Players who are "it" are on the red {@value #TEAM_NAME} team, have a red name in chat and in
- * the player list, and carry the tag item. Each time a player becomes "it" their score on the
- * {@value #OBJECTIVE_NAME} objective goes up by one. Both names are the ones PaperTweaks used, so
- * the counter and the team carry over.
+ * <p>Players who are "it" are on the red {@value #TEAM_NAME} team, so their name is red above their
+ * head, and also have a red name in chat and in the player list. There is no tag item. Each time a
+ * player becomes "it" their score on the {@value #OBJECTIVE_NAME} objective goes up by one. Both
+ * names are the ones PaperTweaks used, so the counter and the team carry over.
  *
  * <p>"It" stays with a player who logs off. The team doubles as the record of who is "it" while
  * offline: a player who is "it" but no longer on the team when they log in was reset while away.
@@ -51,7 +51,7 @@ public final class TagGame {
 
   private final TagConfig config;
   private final TagStore store;
-  private final TagItem item;
+  private final LeftoverTagItems leftovers;
   private final Audience everyone;
   private final LongSupplier clock;
   private final Team team;
@@ -62,7 +62,7 @@ public final class TagGame {
    *
    * @param config the settings
    * @param store the per-player state
-   * @param item the tag item
+   * @param leftovers the old tag items to clear from players as they log in
    * @param scoreboard the scoreboard for the team and counter, normally the main one
    * @param everyone who announcements go to, normally the server
    * @param clock the current time in epoch milliseconds
@@ -70,13 +70,13 @@ public final class TagGame {
   public TagGame(
       TagConfig config,
       TagStore store,
-      TagItem item,
+      LeftoverTagItems leftovers,
       Scoreboard scoreboard,
       Audience everyone,
       LongSupplier clock) {
     this.config = config;
     this.store = store;
-    this.item = item;
+    this.leftovers = leftovers;
     this.everyone = everyone;
     this.clock = clock;
     Team existingTeam = scoreboard.getTeam(TEAM_NAME);
@@ -100,16 +100,6 @@ public final class TagGame {
   }
 
   /**
-   * Checks whether an item is the tag item.
-   *
-   * @param stack the item, may be null
-   * @return true if it is the tag item
-   */
-  public boolean isTagItem(ItemStack stack) {
-    return item.isTagItem(stack);
-  }
-
-  /**
    * Makes a player "it" on someone's command, without taking it from whoever already is.
    *
    * @param from who gave the tag, told when it cannot be given
@@ -124,10 +114,10 @@ public final class TagGame {
   }
 
   /**
-   * Handles one player hitting another with the tag item. If the tagger is "it", off cooldown, and
-   * the target can be tagged, "it" moves to the target.
+   * Handles one player hitting another. If the tagger is "it", off cooldown, and the target can be
+   * tagged, "it" moves to the target.
    *
-   * @param tagger the player holding the tag item
+   * @param tagger the player who hit
    * @param target the player who was hit
    * @return true if the target is now "it"
    */
@@ -248,12 +238,14 @@ public final class TagGame {
   }
 
   /**
-   * Brings a player's state up to date as they log in: takes over PaperTweaks' "it" status, clears
-   * "it" if they were reset or opted out while away, and otherwise shows them as "it" again.
+   * Brings a player's state up to date as they log in: removes any leftover "Tag!" name tags, takes
+   * over PaperTweaks' "it" status, clears "it" if they were reset or opted out while away, and
+   * otherwise shows them as "it" again.
    *
    * @param player the player who logged in
    */
   public void restore(Player player) {
+    leftovers.removeFrom(player);
     if (store.takeLegacyIt(player) && !store.isIt(player)) {
       store.setIt(player, Long.MIN_VALUE);
     }
@@ -287,7 +279,6 @@ public final class TagGame {
     score.setScore(score.getScore() + 1);
     store.setIt(player, clock.getAsLong() + config.cooldownMs());
     showAsIt(player);
-    item.giveTo(player);
   }
 
   private void removeIt(Player player) {
@@ -295,7 +286,6 @@ public final class TagGame {
     player.displayName(null);
     player.playerListName(null);
     store.clearIt(player);
-    item.removeFrom(player);
   }
 
   private void showAsIt(Player player) {

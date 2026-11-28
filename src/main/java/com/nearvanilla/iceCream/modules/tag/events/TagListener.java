@@ -6,20 +6,18 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 /*
  * Adapted from PaperTweaks by Machine_Maker (GPL-3.0).
  * Source: https://github.com/MC-Machinations/PaperTweaks
  * Original file: me.machinemaker.papertweaks.modules.hermitcraft.tag.PlayerListener
- * Adaptations: "it" is shown again when a player logs in.
+ * Adaptations: any melee hit tags, not only one with the tag item, sweeps do not tag, and "it" is
+ *   shown again when a player logs in.
  */
 /**
- * Tags players hit with the tag item, keeps the tag item from being dropped or used on mobs, and
- * restores a player's tag state when they log in.
+ * Tags players hit in melee by whoever is "it", and restores a player's tag state when they log in.
  *
  * @author 105hua
  * @version 1.0
@@ -38,48 +36,26 @@ public class TagListener implements Listener {
   }
 
   /**
-   * Passes "it" on when a player hits another player while holding the tag item. Runs last and
-   * skips cancelled hits, so hits that protection or PvP rules stop do not tag anyone.
+   * Passes "it" on when a player hits another player in melee, with anything or an empty hand.
+   * Projectiles, thorns and the sweep of a sword onto players next to the one hit do not count.
+   * Runs last and skips cancelled hits, so hits that protection or PvP rules stop do not tag
+   * anyone.
    *
    * @param event the damage event
    */
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onPlayerDamage(EntityDamageByEntityEvent event) {
-    if (event.getCause() == EntityDamageEvent.DamageCause.THORNS) return;
+    DamageCause cause = event.getCause();
+    if (cause == DamageCause.THORNS || cause == DamageCause.ENTITY_SWEEP_ATTACK) return;
+    // A projectile is the damager itself, so only a direct hit has a player as the damager.
     if (!(event.getDamager() instanceof Player tagger)) return;
     if (!(event.getEntity() instanceof Player target)) return;
-    if (!game.isTagItem(tagger.getInventory().getItemInMainHand())) return;
     game.tag(tagger, target);
   }
 
   /**
-   * Stops the tag item being used on mobs, which would rename them.
-   *
-   * @param event the interact event
-   */
-  @EventHandler(ignoreCancelled = true)
-  public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
-    if (!game.config().preventTagDestruction()) return;
-    if (game.isTagItem(event.getPlayer().getInventory().getItem(event.getHand()))) {
-      event.setCancelled(true);
-    }
-  }
-
-  /**
-   * Stops the tag item being dropped.
-   *
-   * @param event the drop event
-   */
-  @EventHandler(ignoreCancelled = true)
-  public void onPlayerDropItem(PlayerDropItemEvent event) {
-    if (!game.config().preventTagDestruction()) return;
-    if (game.isTagItem(event.getItemDrop().getItemStack())) {
-      event.setCancelled(true);
-    }
-  }
-
-  /**
-   * Restores the player's tag state, showing them as "it" again if they still are.
+   * Restores the player's tag state, showing them as "it" again if they still are, and removes any
+   * leftover "Tag!" name tags.
    *
    * @param event the join event
    */

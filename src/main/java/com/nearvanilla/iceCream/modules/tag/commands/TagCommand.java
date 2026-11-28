@@ -66,13 +66,14 @@ public class TagCommand {
   }
 
   /**
-   * Makes a player "it", or the sender when no player is given.
+   * Makes a player "it", or the sender when no player is given. The name is PaperTweaks', though
+   * there is no tag item to give.
    *
    * @param source the command source
    * @param target the player to make "it", or null for the sender
    */
   @Command("tag givetag [player]")
-  @CommandDescription("Give the tag to yourself or another player.")
+  @CommandDescription("Make yourself or another player \"it\".")
   @Permission("icecream.modules.tag.givetag")
   public void giveTag(CommandSourceStack source, @Argument("player") Player target) {
     CommandSender sender = source.getSender();

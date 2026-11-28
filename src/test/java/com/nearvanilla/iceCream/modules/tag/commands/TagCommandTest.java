@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.nearvanilla.iceCream.modules.tag.LeftoverTagItems;
 import com.nearvanilla.iceCream.modules.tag.TagConfig;
 import com.nearvanilla.iceCream.modules.tag.TagCounterSlot;
 import com.nearvanilla.iceCream.modules.tag.TagGame;
-import com.nearvanilla.iceCream.modules.tag.TagItem;
 import com.nearvanilla.iceCream.modules.tag.TagMessages;
 import com.nearvanilla.iceCream.modules.tag.TagStore;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -37,9 +37,9 @@ class TagCommandTest {
     server.addSimpleWorld("world");
     game =
         new TagGame(
-            new TagConfig(false, 0, true),
+            new TagConfig(false, 0),
             store,
-            new TagItem("icecream"),
+            new LeftoverTagItems("icecream"),
             server.getScoreboardManager().getMainScoreboard(),
             mock(Audience.class),
             System::currentTimeMillis);

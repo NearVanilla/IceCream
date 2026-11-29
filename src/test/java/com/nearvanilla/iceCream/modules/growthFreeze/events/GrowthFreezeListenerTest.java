@@ -328,6 +328,44 @@ class GrowthFreezeListenerTest {
   }
 
   @Test
+  void boneMealOnAnySaplingOfATwoByTwoWithAFrozenSaplingIsRefused() {
+    Block frozen = place(0, 10, 0, Material.DARK_OAK_SAPLING);
+    place(1, 10, 0, Material.DARK_OAK_SAPLING);
+    place(0, 10, 1, Material.DARK_OAK_SAPLING);
+    Block other = place(1, 10, 1, Material.DARK_OAK_SAPLING);
+    store.setFrozen(frozen, true);
+    ItemStack boneMeal = holdBoneMeal(1);
+
+    PlayerInteractEvent event = click(other);
+
+    assertEquals(Event.Result.DENY, event.useItemInHand());
+    assertEquals(1, boneMeal.getAmount());
+    assertEquals(Component.text("blocked"), player.nextActionBar());
+  }
+
+  @Test
+  void boneMealOnASaplingBesideAFrozenOneButNotInASquareStillWorks() {
+    Block frozen = place(0, 10, 0, Material.SPRUCE_SAPLING);
+    Block other = place(1, 10, 0, Material.SPRUCE_SAPLING);
+    store.setFrozen(frozen, true);
+    holdBoneMeal(1);
+
+    assertEquals(Event.Result.DEFAULT, click(other).useItemInHand());
+  }
+
+  @Test
+  void dispenserKeepsItsBoneMealWhenAimedAtATwoByTwoWithAFrozenSapling() {
+    Block dispenser = place(2, 10, 1, Material.DISPENSER);
+    Block frozen = place(0, 10, 0, Material.JUNGLE_SAPLING);
+    place(1, 10, 0, Material.JUNGLE_SAPLING);
+    place(0, 10, 1, Material.JUNGLE_SAPLING);
+    place(1, 10, 1, Material.JUNGLE_SAPLING);
+    store.setFrozen(frozen, true);
+
+    assertTrue(dispense(dispenser, BlockFace.WEST, Material.BONE_MEAL).isCancelled());
+  }
+
+  @Test
   void boneMealOnEitherHalfOfAFrozenPitcherCropIsRefused() {
     Block bottom = place(0, 10, 0, Material.PITCHER_CROP);
     Block top = FreezableBlocksTest.pitcherTop(bottom);

@@ -134,14 +134,11 @@ public class GrowthFreezeListener implements Listener {
    * interaction is denied too, which makes the server resend the held stack, so the client does not
    * keep showing the bone meal it guessed was used.
    *
-   * <p>Bone meal the plant would turn down anyway, such as on a fully grown crop, is left to
-   * vanilla.
-   *
    * @param event the player interaction holding bone meal
    * @param clicked the freezable block that was clicked
    */
   private void refuseBoneMeal(PlayerInteractEvent event, Block clicked) {
-    if (!isFrozen(clicked) || !FreezableBlocks.takesBoneMeal(clicked)) {
+    if (!wouldWasteBoneMeal(clicked)) {
       return;
     }
     event.setUseItemInHand(Event.Result.DENY);
@@ -345,10 +342,28 @@ public class GrowthFreezeListener implements Listener {
         || !(dispenser.getBlockData() instanceof Directional directional)) {
       return;
     }
-    Block target = dispenser.getRelative(directional.getFacing());
-    if (isFrozen(target) && FreezableBlocks.takesBoneMeal(target)) {
+    if (wouldWasteBoneMeal(dispenser.getRelative(directional.getFacing()))) {
       event.setCancelled(true);
     }
+  }
+
+  /**
+   * Checks whether bone meal on a block would be used up without growing anything, because the
+   * plant is frozen, or because it is a sapling whose large tree is held back by a frozen sapling
+   * in the same two by two.
+   *
+   * <p>Bone meal the plant would turn down anyway, such as on a fully grown crop, is left to
+   * vanilla.
+   *
+   * @param block the block the bone meal is aimed at
+   * @return true when the bone meal should be refused
+   */
+  private boolean wouldWasteBoneMeal(Block block) {
+    if (!FreezableBlocks.isFreezable(block) || !FreezableBlocks.takesBoneMeal(block)) {
+      return false;
+    }
+    return store.isFrozen(FreezableBlocks.anchor(block))
+        || FreezableBlocks.treeSquare(block).stream().anyMatch(store::isFrozen);
   }
 
   /**

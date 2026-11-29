@@ -173,6 +173,40 @@ public class FreezableBlocksTest {
     assertFalse(FreezableBlocks.takesBoneMeal(place(0, 10, 0, Material.SNIFFER_EGG)));
   }
 
+  private void square(int x, int z, Material type) {
+    place(x, 10, z, type);
+    place(x + 1, 10, z, type);
+    place(x, 10, z + 1, type);
+    place(x + 1, 10, z + 1, type);
+  }
+
+  @Test
+  void saplingInATwoByTwoFindsItsTreeSquareFromAnyCorner() {
+    square(0, 0, Material.SPRUCE_SAPLING);
+
+    assertEquals(4, FreezableBlocks.treeSquare(world.getBlockAt(0, 10, 0)).size());
+    assertEquals(4, FreezableBlocks.treeSquare(world.getBlockAt(1, 10, 1)).size());
+    assertTrue(
+        FreezableBlocks.treeSquare(world.getBlockAt(1, 10, 1))
+            .contains(world.getBlockAt(0, 10, 0)));
+  }
+
+  @Test
+  void saplingOutsideATwoByTwoHasNoTreeSquare() {
+    place(0, 10, 0, Material.SPRUCE_SAPLING);
+    place(1, 10, 0, Material.SPRUCE_SAPLING);
+    place(0, 10, 1, Material.SPRUCE_SAPLING);
+
+    assertTrue(FreezableBlocks.treeSquare(world.getBlockAt(0, 10, 0)).isEmpty());
+  }
+
+  @Test
+  void saplingsWithoutALargeTreeHaveNoTreeSquare() {
+    square(0, 0, Material.OAK_SAPLING);
+
+    assertTrue(FreezableBlocks.treeSquare(world.getBlockAt(0, 10, 0)).isEmpty());
+  }
+
   @Test
   void otherBlocksAnchorToThemselves() {
     Block wheat = place(0, 10, 0, Material.WHEAT);

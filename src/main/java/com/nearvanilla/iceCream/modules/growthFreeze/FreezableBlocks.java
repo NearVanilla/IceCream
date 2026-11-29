@@ -1,6 +1,7 @@
 package com.nearvanilla.iceCream.modules.growthFreeze;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -41,6 +42,12 @@ public final class FreezableBlocks {
           Material.SNIFFER_EGG,
           Material.BAMBOO_SAPLING,
           Material.BAMBOO);
+  private static final Set<Material> LARGE_TREE_SAPLINGS =
+      EnumSet.of(
+          Material.SPRUCE_SAPLING,
+          Material.JUNGLE_SAPLING,
+          Material.DARK_OAK_SAPLING,
+          Material.PALE_OAK_SAPLING);
 
   private FreezableBlocks() {}
 
@@ -89,6 +96,38 @@ public final class FreezableBlocks {
       return ageable.getAge() < ageable.getMaximumAge();
     }
     return true;
+  }
+
+  /**
+   * Finds the two by two square of saplings that a sapling would grow a large tree from.
+   *
+   * <p>This follows vanilla's search: the square with the sapling at its north west corner first,
+   * then the squares reaching north, west and north west, taking the first one made entirely of the
+   * same sapling. Only spruce, jungle, dark oak and pale oak saplings grow large trees.
+   *
+   * @param sapling the sapling to look around
+   * @return the four saplings of the square, or an empty list when there is none
+   */
+  public static List<Block> treeSquare(Block sapling) {
+    Material type = sapling.getType();
+    if (!LARGE_TREE_SAPLINGS.contains(type)) {
+      return List.of();
+    }
+    for (int dx = 0; dx >= -1; dx--) {
+      for (int dz = 0; dz >= -1; dz--) {
+        Block corner = sapling.getRelative(dx, 0, dz);
+        List<Block> square =
+            List.of(
+                corner,
+                corner.getRelative(1, 0, 0),
+                corner.getRelative(0, 0, 1),
+                corner.getRelative(1, 0, 1));
+        if (square.stream().allMatch(block -> block.getType() == type)) {
+          return square;
+        }
+      }
+    }
+    return List.of();
   }
 
   /**

@@ -87,6 +87,14 @@ modules:
       on: '<green>HUD toggled ON</green>'
       off: '<green>HUD toggled OFF</green>'
       toggled-for: '<gray><italic>HUD toggled for <count> players</italic></gray>'
+  silencemobs:
+    enabled: true
+    # Name tag names that silence the mob they are used on. Not case sensitive.
+    trigger-names:
+      - 'silence me'
+      - 'silence_me'
+    # MiniMessage name given to a mob once it is silenced. Leave empty to keep the name tag's name.
+    silenced-name: 'silenced'
   isslimechunk:
     enabled: true
   info:

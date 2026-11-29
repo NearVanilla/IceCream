@@ -32,6 +32,11 @@ modules:
     enabled: true
   bonemealablesporeblossoms:
     enabled: true
+  bannerlayers:
+    enabled: true
+    # The most layers the loom can put on a banner (6 to 16). Vanilla stops at 6, and the client
+    # draws at most 16.
+    max-layers: 16
   firstjoinmessage:
     enabled: true
     announcement: '<yellow>Welcome our new player <gold><player></gold>!</yellow>'
@@ -60,10 +65,41 @@ modules:
     enabled: true
     # Total night speed while sleeping; fractions are supported, minimum 1.0.
     multiplier: 10.0
+    wake-button:
+      # Let anyone click [Wake up] to cancel a sleep and keep the night. When off it is struck through.
+      enabled: true
+      # MiniMessage text shown on hovering or clicking the struck-through button. Empty uses a default.
+      disabled-reason: ''
   playerheaddrops:
     enabled: true
     drop-chance: 1.0
     require-player-kill: true
+  persistentheads:
+    enabled: true
+  coordinateshud:
+    enabled: true
+    # Ticks between refreshes of the HUD in the action bar (at least 1). 20 ticks = 1 second.
+    update-interval-ticks: 2
+    # Show the HUD to players who have never toggled it. Players can still turn it off.
+    enabled-by-default: false
+    # Seconds the HUD steps aside after another module or the game shows an action bar message,
+    # such as the Anti-AFK countdown, Vine Growth's message, "You can sleep only at night" or the
+    # dismount hint. 0 never steps aside.
+    pause-seconds: 3
+    # The action bar line. Placeholders: <x>, <y>, <z>, <direction> (N, NE, E...) and <time> (HH:mm).
+    hud: '<gold>XYZ: <white><x> <y> <z></white>  <direction>      <time></gold>'
+    messages:
+      on: '<green>HUD toggled ON</green>'
+      off: '<green>HUD toggled OFF</green>'
+      toggled-for: '<gray><italic>HUD toggled for <count> players</italic></gray>'
+  silencemobs:
+    enabled: true
+    # Name tag names that silence the mob they are used on. Not case sensitive.
+    trigger-names:
+      - 'silence me'
+      - 'silence_me'
+    # MiniMessage name given to a mob once it is silenced. Leave empty to keep the name tag's name.
+    silenced-name: 'silenced'
   isslimechunk:
     enabled: true
   info:
@@ -181,6 +217,8 @@ modules:
     # Creating or reshaping a claim asks for confirmation when it overlaps or is within this many
     # blocks of another claim.
     nearby-claim-distance: 300
+  playerstatus:
+    enabled: true
   playerseen:
     enabled: true
     date-format: 'yyyy-MM-dd HH:mm:ss'

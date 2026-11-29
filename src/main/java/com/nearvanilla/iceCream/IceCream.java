@@ -1,7 +1,9 @@
 package com.nearvanilla.iceCream;
 
 import com.nearvanilla.iceCream.modules.antiAfk.AntiAfkModule;
+import com.nearvanilla.iceCream.modules.bannerLayers.BannerLayersModule;
 import com.nearvanilla.iceCream.modules.bonemealableSporeBlossoms.BonemealableSporeBlossomsModule;
+import com.nearvanilla.iceCream.modules.coordinatesHud.CoordinatesHudModule;
 import com.nearvanilla.iceCream.modules.deathDb.DeathDbModule;
 import com.nearvanilla.iceCream.modules.deathLocation.DeathLocationModule;
 import com.nearvanilla.iceCream.modules.desertMobs.DesertMobsModule;
@@ -18,10 +20,13 @@ import com.nearvanilla.iceCream.modules.lootContainerProtection.LootContainerPro
 import com.nearvanilla.iceCream.modules.mapTools.MapToolsModule;
 import com.nearvanilla.iceCream.modules.muteDeaths.MuteDeathsModule;
 import com.nearvanilla.iceCream.modules.onePlayerSleep.OnePlayerSleepModule;
+import com.nearvanilla.iceCream.modules.persistentHeads.PersistentHeadsModule;
 import com.nearvanilla.iceCream.modules.phantomToggle.PhantomToggleModule;
 import com.nearvanilla.iceCream.modules.playerHeadDrops.PlayerHeadDropsModule;
 import com.nearvanilla.iceCream.modules.playerSeen.PlayerSeenModule;
+import com.nearvanilla.iceCream.modules.playerStatus.PlayerStatusModule;
 import com.nearvanilla.iceCream.modules.readOnlyLectern.ReadOnlyLecternModule;
+import com.nearvanilla.iceCream.modules.silenceMobs.SilenceMobsModule;
 import com.nearvanilla.iceCream.modules.spectator.SpectatorModule;
 import com.nearvanilla.iceCream.modules.staffMode.StaffModeModule;
 import com.nearvanilla.iceCream.modules.trialVaultReset.TrialVaultResetModule;
@@ -31,6 +36,7 @@ import com.nearvanilla.iceCream.modules.wanderingTrades.WanderingTradesModule;
 import com.nearvanilla.iceCream.modules.worldTour.WorldTourModule;
 import com.nearvanilla.iceCream.utils.ConfigUtils;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -61,6 +67,7 @@ public final class IceCream extends JavaPlugin {
   public static AnnotationParser<CommandSourceStack> annotationParser;
   // Modules
   private final AntiAfkModule antiAfkModule = new AntiAfkModule();
+  private final BannerLayersModule bannerLayersModule = new BannerLayersModule();
   private final BonemealableSporeBlossomsModule bonemealableSporeBlossomsModule =
       new BonemealableSporeBlossomsModule();
   private final DeathDbModule deathDbModule = new DeathDbModule();
@@ -75,6 +82,9 @@ public final class IceCream extends JavaPlugin {
   private final LocatorBarModule locatorBarModule = new LocatorBarModule();
   private final MuteDeathsModule muteDeathsModule = new MuteDeathsModule();
   private final PlayerHeadDropsModule playerHeadDropsModule = new PlayerHeadDropsModule();
+  private final PersistentHeadsModule persistentHeadsModule = new PersistentHeadsModule();
+  private final CoordinatesHudModule coordinatesHudModule = new CoordinatesHudModule();
+  private final SilenceMobsModule silenceMobsModule = new SilenceMobsModule();
   private final isSlimeChunkModule isSlimeChunkModule = new isSlimeChunkModule();
   private final WanderfulModule wanderfulModule = new WanderfulModule();
   private final WanderingTradesModule wanderingTradesModule = new WanderingTradesModule();
@@ -84,6 +94,7 @@ public final class IceCream extends JavaPlugin {
   private final WorldTourModule worldTourModule = new WorldTourModule();
   private final PhantomToggleModule phantomToggleModule = new PhantomToggleModule();
   private final PlayerSeenModule playerSeenModule = new PlayerSeenModule();
+  private final PlayerStatusModule playerStatusModule = new PlayerStatusModule();
   private final OnePlayerSleepModule onePlayerSleepModule = new OnePlayerSleepModule();
   private final LootContainerProtectionModule lootContainerProtectionModule =
       new LootContainerProtectionModule();
@@ -106,6 +117,7 @@ public final class IceCream extends JavaPlugin {
     config = ConfigUtils.addMissingDefaults(this);
     ConfigUtils.warnUnknownModules(this);
     // Register modules
+    bannerLayersModule.register();
     bonemealableSporeBlossomsModule.register();
     deathDbModule.register();
     deathLocationModule.register();
@@ -118,6 +130,9 @@ public final class IceCream extends JavaPlugin {
     locatorBarModule.register();
     muteDeathsModule.register();
     playerHeadDropsModule.register();
+    persistentHeadsModule.register();
+    coordinatesHudModule.register();
+    silenceMobsModule.register();
     isSlimeChunkModule.register();
     wanderfulModule.register();
     wanderingTradesModule.register();
@@ -125,6 +140,7 @@ public final class IceCream extends JavaPlugin {
     spectatorModule.register();
     // After spectator, which creates the key used to skip spectating players.
     antiAfkModule.register();
+    playerStatusModule.register();
     flightModule.register();
     readOnlyLecternModule.register();
     worldTourModule.register();
@@ -140,15 +156,29 @@ public final class IceCream extends JavaPlugin {
 
   @Override
   public void onDisable() {
-    antiAfkModule.unregister();
-    deathDbModule.unregister();
-    flightModule.unregister();
-    mapToolsModule.unregister();
-    lootContainerProtectionModule.unregister();
-    trialVaultResetModule.unregister();
-    onePlayerSleepModule.unregister();
-    spectatorModule.unregister();
-    worldTourModule.unregister();
-    wanderingTradesModule.unregister();
+    unregister("playerStatusModule", () -> playerStatusModule.unregister());
+    unregister("antiAfkModule", () -> antiAfkModule.unregister());
+    unregister("bannerLayersModule", () -> bannerLayersModule.unregister());
+    unregister("deathDbModule", () -> deathDbModule.unregister());
+    unregister("flightModule", () -> flightModule.unregister());
+    unregister("mapToolsModule", () -> mapToolsModule.unregister());
+    unregister("lootContainerProtectionModule", () -> lootContainerProtectionModule.unregister());
+    unregister("trialVaultResetModule", () -> trialVaultResetModule.unregister());
+    unregister("onePlayerSleepModule", () -> onePlayerSleepModule.unregister());
+    unregister("persistentHeadsModule", () -> persistentHeadsModule.unregister());
+    unregister("coordinatesHudModule", () -> coordinatesHudModule.unregister());
+    unregister("silenceMobsModule", () -> silenceMobsModule.unregister());
+    unregister("spectatorModule", () -> spectatorModule.unregister());
+    unregister("worldTourModule", () -> worldTourModule.unregister());
+    unregister("wanderingTradesModule", () -> wanderingTradesModule.unregister());
+  }
+
+  /** Shuts down one module, logging a failure instead of stopping the rest of the shutdown. */
+  private static void unregister(String module, Runnable unregister) {
+    try {
+      unregister.run();
+    } catch (RuntimeException exception) {
+      logger.log(Level.SEVERE, "Failed to unregister " + module + ".", exception);
+    }
   }
 }

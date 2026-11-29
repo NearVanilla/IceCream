@@ -10,11 +10,6 @@ on:
       - 'gradle.properties'
       - '.github/workflows/code-quality.yml'
   pull_request:
-    paths:
-      - '**.java'
-      - 'build.gradle'
-      - 'build.gradle.kts'
-      - 'gradle.properties'
   workflow_dispatch:
 
 permissions:

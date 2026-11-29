@@ -15,7 +15,6 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 public final class TagMessages {
   private static final MiniMessage MM = MiniMessage.miniMessage();
 
-  public static final Component AFK = MM.deserialize("<red>You cannot tag an AFK player!</red>");
   public static final Component OPTED_OUT =
       MM.deserialize(
           "<gray>You are no longer playing tag. Nobody can tag you and you cannot tag anyone."

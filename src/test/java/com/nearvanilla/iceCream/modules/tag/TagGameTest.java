@@ -14,9 +14,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
@@ -158,19 +155,6 @@ class TagGameTest {
 
     assertNotIt(steve);
     assertEquals(TagMessages.notPlaying("Steve"), lastMessage(alex));
-  }
-
-  @Test
-  void giveRefusesAPlayerPaperTweaksMarkedAfk() {
-    TagGame game = game();
-    steve
-        .getPersistentDataContainer()
-        .set(new NamespacedKey("vanillatweaks", "afk"), PersistentDataType.BOOLEAN, true);
-
-    assertFalse(game.give(alex, steve));
-
-    assertNotIt(steve);
-    assertEquals(TagMessages.AFK, lastMessage(alex));
   }
 
   @Test
@@ -375,22 +359,6 @@ class TagGameTest {
   }
 
   @Test
-  void restoreTakesOverPaperTweaksIt() {
-    TagGame game = game();
-    team().addEntry("Steve");
-    steve
-        .getPersistentDataContainer()
-        .set(new NamespacedKey("vanillatweaks", "tag"), PersistentDataType.BOOLEAN, true);
-    steve.getInventory().addItem(legacyTagItem());
-
-    game.restore(steve);
-
-    assertIt(steve);
-    assertEquals(Long.MIN_VALUE, store.cooldownUntil(steve));
-    assertFalse(steve.getPersistentDataContainer().has(new NamespacedKey("vanillatweaks", "tag")));
-  }
-
-  @Test
   void restoreLeavesOtherPlayersAlone() {
     TagGame game = game();
 
@@ -419,16 +387,6 @@ class TagGameTest {
     assertEquals("0:00:01", TagGame.formatTimeLeft(1));
     assertEquals("0:01:05", TagGame.formatTimeLeft(65_000));
     assertEquals("24:00:00", TagGame.formatTimeLeft(86_400_000));
-  }
-
-  private static ItemStack legacyTagItem() {
-    ItemStack legacy = new ItemStack(org.bukkit.Material.NAME_TAG);
-    legacy.editMeta(
-        meta ->
-            meta.displayName(
-                Component.text("Tag!", NamedTextColor.YELLOW)
-                    .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false)));
-    return legacy;
   }
 
   private static Component lastMessage(PlayerMock player) {

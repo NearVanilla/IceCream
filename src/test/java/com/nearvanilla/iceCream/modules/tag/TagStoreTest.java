@@ -15,10 +15,6 @@ import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
 class TagStoreTest {
-  private static final NamespacedKey LEGACY_IT = new NamespacedKey("vanillatweaks", "tag");
-  private static final NamespacedKey LEGACY_COOLDOWN =
-      new NamespacedKey("vanillatweaks", "cooldown");
-
   private final TagStore store = new TagStore("icecream");
   private PlayerMock player;
   private PersistentDataContainer pdc;
@@ -73,32 +69,6 @@ class TagStoreTest {
     store.setOptedOut(player, false);
     assertFalse(store.isOptedOut(player));
     assertTrue(pdc.getKeys().isEmpty());
-  }
-
-  @Test
-  void takeLegacyItReportsAndRemovesPaperTweaksEntries() {
-    pdc.set(LEGACY_IT, PersistentDataType.BOOLEAN, true);
-    pdc.set(LEGACY_COOLDOWN, PersistentDataType.LONG, 123L);
-
-    assertTrue(store.takeLegacyIt(player));
-
-    assertFalse(pdc.has(LEGACY_IT));
-    assertFalse(pdc.has(LEGACY_COOLDOWN));
-    assertFalse(store.takeLegacyIt(player));
-  }
-
-  @Test
-  void takeLegacyItIsFalseWithoutPaperTweaksEntries() {
-    assertFalse(store.takeLegacyIt(player));
-  }
-
-  @Test
-  void readsPaperTweaksAfkFlag() {
-    assertFalse(store.isAfk(player));
-
-    pdc.set(new NamespacedKey("vanillatweaks", "afk"), PersistentDataType.BOOLEAN, true);
-
-    assertTrue(store.isAfk(player));
   }
 
   @Test

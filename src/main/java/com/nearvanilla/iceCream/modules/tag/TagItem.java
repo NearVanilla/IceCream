@@ -16,8 +16,8 @@ import org.bukkit.persistence.PersistentDataType;
  * Adapted from PaperTweaks by Machine_Maker (GPL-3.0).
  * Source: https://github.com/MC-Machinations/PaperTweaks
  * Original files: me.machinemaker.papertweaks.modules.hermitcraft.tag.Tag and TagManager
- * Adaptations: the item is marked in its persistent data so a renamed name tag cannot pass for it,
- *   and PaperTweaks' unmarked "Tag!" name tags are still recognised.
+ * Adaptations: the item is marked in its persistent data and only marked items count, so a renamed
+ *   name tag cannot pass for it.
  */
 /**
  * The "Tag!" name tag that whoever is "it" hits other players with.
@@ -47,14 +47,15 @@ public final class TagItem {
    * @return the item
    */
   public ItemStack create() {
-    ItemStack item = legacy();
+    ItemStack item = yellowTagNameTag();
     item.editMeta(
         meta -> meta.getPersistentDataContainer().set(markerKey, PersistentDataType.BOOLEAN, true));
     return item;
   }
 
   /**
-   * Checks whether an item is a tag item, including those PaperTweaks handed out.
+   * Checks whether an item is a tag item, that is a name tag carrying this module's marker. A name
+   * tag that only looks like one, such as those PaperTweaks handed out, is not.
    *
    * @param item the item, may be null
    * @return true if the item is a tag item
@@ -62,8 +63,7 @@ public final class TagItem {
   public boolean isTagItem(ItemStack item) {
     if (item == null || item.getType() != Material.NAME_TAG) return false;
     ItemMeta meta = item.getItemMeta();
-    if (meta != null && meta.getPersistentDataContainer().has(markerKey)) return true;
-    return legacy().isSimilar(item);
+    return meta != null && meta.getPersistentDataContainer().has(markerKey);
   }
 
   /**
@@ -97,8 +97,8 @@ public final class TagItem {
     }
   }
 
-  /** The item PaperTweaks used: a name tag named "Tag!" and nothing else. */
-  private static ItemStack legacy() {
+  /** A name tag named "Tag!" in yellow, not yet marked as the tag item. */
+  private static ItemStack yellowTagNameTag() {
     ItemStack item = new ItemStack(Material.NAME_TAG);
     item.editMeta(meta -> meta.displayName(NAME));
     return item;

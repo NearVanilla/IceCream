@@ -9,10 +9,10 @@ A game of tag. Whoever is "it" carries a yellow "Tag!" name tag, and hits anothe
 - Hitting a player with anything else, or with an empty hand, doesn't tag them. Nor do projectiles or thorns.
 - A hit only tags someone if its damage goes through, so PvP and protection rules still apply. The hit does its normal damage.
 - Players who are "it" have a red name above their head, in chat and in the player list.
-- You can't tag a player who has opted out, a player who is already "it", or a player PaperTweaks' AFK Display marks as AFK.
+- You can't tag a player who has opted out or a player who is already "it". Players who are AFK can be tagged.
 - A new "it" can be made to wait `cooldown-seconds` before they can tag anyone. Trying earlier shows the time left.
 - The "Tag!" name tag can't be dropped or used to rename mobs, unless `prevent-tag-destruction` is turned off.
-- Only the name tag the module hands out counts. A name tag renamed "Tag!" in an anvil doesn't tag anyone.
+- Only the name tag the module hands out counts. A name tag renamed "Tag!" in an anvil, or one PaperTweaks handed out, doesn't tag anyone.
 - "It" stays with a player who logs off, and their red name comes back when they log in.
 - Each time a player becomes "it", their "Times Tagged" count goes up by one.
 
@@ -44,6 +44,6 @@ Under `modules.tag` in `config.yml`:
 ## Moving from PaperTweaks
 
 - The module uses PaperTweaks' scoreboard team (`tag/redcolor`) and objective (`tg_timesTagged`), so the "Times Tagged" counts carry over.
-- A player PaperTweaks had as "it" is still "it" when they next log in.
-- "Tag!" name tags PaperTweaks handed out still work as the tag item.
+- Whoever is "it" in PaperTweaks isn't carried over. Run `/tag reset` once to take them off the red team, then start the game with `/tag givetag`.
+- "Tag!" name tags PaperTweaks handed out are plain name tags now. They don't tag anyone, and they can be dropped or used to rename mobs.
 - Turn off PaperTweaks' Tag module when deploying this one. Both register `/tag`, and both would act on hits.

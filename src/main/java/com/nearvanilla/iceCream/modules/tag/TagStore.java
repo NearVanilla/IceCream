@@ -9,8 +9,7 @@ import org.bukkit.persistence.PersistentDataType;
  * Adapted from PaperTweaks by Machine_Maker (GPL-3.0).
  * Source: https://github.com/MC-Machinations/PaperTweaks
  * Original files: me.machinemaker.papertweaks.modules.hermitcraft.tag.Tag and TagManager
- * Adaptations: entries are stored under the plugin's own namespace, players can opt out, and
- *   PaperTweaks' vanillatweaks:tag and vanillatweaks:cooldown entries are moved over once.
+ * Adaptations: entries are stored under the plugin's own namespace, and players can opt out.
  */
 /**
  * Stores each player's tag state in their {@link PersistentDataContainer}, so it survives logging
@@ -28,11 +27,6 @@ import org.bukkit.persistence.PersistentDataType;
  * @since 2026-11-24
  */
 public final class TagStore {
-  private static final NamespacedKey LEGACY_IT = new NamespacedKey("vanillatweaks", "tag");
-  private static final NamespacedKey LEGACY_COOLDOWN =
-      new NamespacedKey("vanillatweaks", "cooldown");
-  private static final NamespacedKey LEGACY_AFK = new NamespacedKey("vanillatweaks", "afk");
-
   private final NamespacedKey itKey;
   private final NamespacedKey cooldownKey;
   private final NamespacedKey optedOutKey;
@@ -116,32 +110,6 @@ public final class TagStore {
     } else {
       pdc.remove(optedOutKey);
     }
-  }
-
-  /**
-   * Moves PaperTweaks' "it" status over to this store and removes PaperTweaks' entries, so a reset
-   * here is not undone by them later. The cooldown is not carried over.
-   *
-   * @param player the player
-   * @return true if PaperTweaks had the player as "it"
-   */
-  public boolean takeLegacyIt(Player player) {
-    PersistentDataContainer pdc = player.getPersistentDataContainer();
-    boolean wasIt = flag(pdc, LEGACY_IT);
-    pdc.remove(LEGACY_IT);
-    pdc.remove(LEGACY_COOLDOWN);
-    return wasIt;
-  }
-
-  /**
-   * Checks whether PaperTweaks' AFK Display module has marked a player as AFK. PaperTweaks would
-   * not let AFK players be tagged.
-   *
-   * @param player the player
-   * @return true if the player is marked as AFK
-   */
-  public boolean isAfk(Player player) {
-    return flag(player.getPersistentDataContainer(), LEGACY_AFK);
   }
 
   private static boolean flag(PersistentDataContainer pdc, NamespacedKey key) {

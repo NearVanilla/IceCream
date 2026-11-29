@@ -60,12 +60,13 @@ class TagItemTest {
   }
 
   @Test
-  void recognisesPaperTweaksTagItem() {
-    ItemStack legacy =
+  void ignoresUnmarkedTagNameTags() {
+    // Looks like the tag item, as PaperTweaks' did, but has no marker.
+    ItemStack unmarked =
         nameTag(
             Component.text("Tag!", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
 
-    assertTrue(tagItem.isTagItem(legacy));
+    assertFalse(tagItem.isTagItem(unmarked));
   }
 
   @Test

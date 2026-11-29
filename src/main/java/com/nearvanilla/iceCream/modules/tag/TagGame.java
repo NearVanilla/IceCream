@@ -22,8 +22,8 @@ import org.bukkit.scoreboard.Team;
  * Source: https://github.com/MC-Machinations/PaperTweaks
  * Original files: me.machinemaker.papertweaks.modules.hermitcraft.tag.TagManager, PlayerListener
  *   and Commands
- * Adaptations: players can opt out, "it" is shown again when the player logs back in, and a reset
- *   also reaches players who are offline.
+ * Adaptations: players can opt out, players who are AFK can be tagged, "it" is shown again when the
+ *   player logs back in, and a reset also reaches players who are offline.
  */
 /**
  * The rules of the tag game. Whoever is "it" hits another player with the tag item to make them
@@ -248,15 +248,12 @@ public final class TagGame {
   }
 
   /**
-   * Brings a player's state up to date as they log in: takes over PaperTweaks' "it" status, clears
-   * "it" if they were reset or opted out while away, and otherwise shows them as "it" again.
+   * Brings a player's state up to date as they log in: clears "it" if they were reset or opted out
+   * while away, and otherwise shows them as "it" again.
    *
    * @param player the player who logged in
    */
   public void restore(Player player) {
-    if (store.takeLegacyIt(player) && !store.isIt(player)) {
-      store.setIt(player, Long.MIN_VALUE);
-    }
     if (!store.isIt(player)) return;
     if (store.isOptedOut(player) || !team.hasEntry(player.getName())) {
       removeIt(player);
@@ -268,10 +265,6 @@ public final class TagGame {
   private boolean canBecomeIt(CommandSender from, Player player) {
     if (store.isOptedOut(player)) {
       from.sendMessage(TagMessages.notPlaying(player.getName()));
-      return false;
-    }
-    if (store.isAfk(player)) {
-      from.sendMessage(TagMessages.AFK);
       return false;
     }
     if (store.isIt(player)) {

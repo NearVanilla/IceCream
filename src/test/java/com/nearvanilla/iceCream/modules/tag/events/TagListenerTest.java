@@ -13,14 +13,10 @@ import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Item;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -126,70 +122,6 @@ class TagListenerTest {
   }
 
   @Test
-  void theTagItemCannotRenameMobs() {
-    TagListener listener = alexIsIt(true);
-    PlayerInteractEntityEvent event =
-        new PlayerInteractEntityEvent(alex, mock(Zombie.class), EquipmentSlot.HAND);
-
-    listener.onPlayerInteractEntity(event);
-
-    assertTrue(event.isCancelled());
-  }
-
-  @Test
-  void theTagItemCanRenameMobsWhenProtectionIsOff() {
-    TagListener listener = alexIsIt(false);
-    PlayerInteractEntityEvent event =
-        new PlayerInteractEntityEvent(alex, mock(Zombie.class), EquipmentSlot.HAND);
-
-    listener.onPlayerInteractEntity(event);
-
-    assertFalse(event.isCancelled());
-  }
-
-  @Test
-  void otherNameTagsCanRenameMobs() {
-    TagListener listener = new TagListener(game(true));
-    alex.getInventory().setItemInMainHand(new ItemStack(Material.NAME_TAG));
-    PlayerInteractEntityEvent event =
-        new PlayerInteractEntityEvent(alex, mock(Zombie.class), EquipmentSlot.HAND);
-
-    listener.onPlayerInteractEntity(event);
-
-    assertFalse(event.isCancelled());
-  }
-
-  @Test
-  void theTagItemCannotBeDropped() {
-    TagListener listener = alexIsIt(true);
-
-    PlayerDropItemEvent event = drop(item.create());
-    listener.onPlayerDropItem(event);
-
-    assertTrue(event.isCancelled());
-  }
-
-  @Test
-  void theTagItemCanBeDroppedWhenProtectionIsOff() {
-    TagListener listener = alexIsIt(false);
-
-    PlayerDropItemEvent event = drop(item.create());
-    listener.onPlayerDropItem(event);
-
-    assertFalse(event.isCancelled());
-  }
-
-  @Test
-  void otherItemsCanBeDropped() {
-    TagListener listener = alexIsIt(true);
-
-    PlayerDropItemEvent event = drop(new ItemStack(Material.NAME_TAG));
-    listener.onPlayerDropItem(event);
-
-    assertFalse(event.isCancelled());
-  }
-
-  @Test
   void joiningRestoresTheTagState() {
     TagGame game = game(true);
     game.give(alex, steve);
@@ -200,11 +132,5 @@ class TagListenerTest {
     new TagListener(game).onPlayerJoin(new PlayerJoinEvent(steve, Component.empty()));
 
     assertFalse(store.isIt(steve));
-  }
-
-  private PlayerDropItemEvent drop(ItemStack stack) {
-    Item dropped = mock(Item.class);
-    when(dropped.getItemStack()).thenReturn(stack);
-    return new PlayerDropItemEvent(alex, dropped);
   }
 }

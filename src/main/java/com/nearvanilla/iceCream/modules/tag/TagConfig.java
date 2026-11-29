@@ -8,7 +8,8 @@ import com.nearvanilla.iceCream.IceCream;
  * @param showMessages whether everyone is told when someone becomes "it" or stops playing while
  *     "it"
  * @param cooldownMs milliseconds a new "it" has to wait before they can tag someone
- * @param preventTagDestruction whether the tag item is kept from being dropped or used on mobs
+ * @param preventTagDestruction whether the tag item is kept in its holder's inventory, safe from
+ *     being dropped, moved into other inventories, used on mobs or lost on death
  * @author 105hua
  * @version 1.0
  * @since 2026-11-24

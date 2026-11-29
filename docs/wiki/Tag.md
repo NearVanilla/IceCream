@@ -11,10 +11,34 @@ A game of tag. Whoever is "it" carries a yellow "Tag!" name tag, and hits anothe
 - Players who are "it" have a red name above their head, in chat and in the player list.
 - You can't tag a player who has opted out or a player who is already "it". Players who are AFK can be tagged.
 - A new "it" can be made to wait `cooldown-seconds` before they can tag anyone. Trying earlier shows the time left.
-- The "Tag!" name tag can't be dropped or used to rename mobs, unless `prevent-tag-destruction` is turned off.
+- The "Tag!" name tag stays in your inventory, unless `prevent-tag-destruction` is turned off. See [Protecting the name tag](#protecting-the-name-tag).
 - Only the name tag the module hands out counts. A name tag renamed "Tag!" in an anvil, or one PaperTweaks handed out, doesn't tag anyone.
 - "It" stays with a player who logs off, and their red name comes back when they log in.
 - Each time a player becomes "it", their "Times Tagged" count goes up by one.
+
+## Protecting the name tag
+
+While `prevent-tag-destruction` is on, which it is by default, the "Tag!" name tag stays in the inventory of whoever holds it. You can still move it around your own inventory, hotbar and off hand, but you can't:
+
+- Drop it, with Q, Ctrl+Q or from the inventory screen.
+- Move it into any other inventory by clicking, shift-clicking, dragging or the number and off hand keys. That includes chests, barrels, shulker boxes, the ender chest, hoppers, dispensers, droppers, crafters, furnaces, the anvil, grindstone, smithing table, enchanting table, loom and other workstations, villager trades, and the inventories of donkeys, llamas and other mounts.
+- Put it in your crafting grid or a crafting table, or craft anything with it.
+- Put it in a bundle, or pick it up with one.
+- Use it on any mob or entity. So it can't name mobs, be given to an allay, or go in an item frame or on an armor stand.
+- Put it in a decorated pot or on a shelf.
+- Lose it when you die. It stays in your inventory when you respawn.
+
+If it ever has to fall to the ground, it can only be picked up by you, and it doesn't despawn or burn, and hoppers and mobs can't pick it up. That happens when you're given it with a full inventory, or when you close an inventory screen with it on the cursor and there is no room to put it back.
+
+Some things can still take it away:
+
+- Players in creative mode, and commands such as `/clear`.
+- The void, if it falls in while on the ground.
+- ArmorStandEditor, if it is installed. It renames an armor stand with any name tag, even when other plugins stop the click, and uses the name tag up. Deny players its `asedit.rename` permission to stop that.
+
+If whoever is "it" loses the name tag anyway, run `/tag reset` and then `/tag givetag` to start again.
+
+Only the name tag the module hands out is protected. Other name tags, including ones renamed "Tag!", work as normal.
 
 ## Commands
 
@@ -39,7 +63,7 @@ Under `modules.tag` in `config.yml`:
 | `enabled` | `true` | Turns the module on or off |
 | `show-messages` | `true` | Tell everyone when someone becomes "it", or stops playing while "it" |
 | `cooldown-seconds` | `0` | Seconds a new "it" has to wait before they can tag someone (0 to 86400) |
-| `prevent-tag-destruction` | `true` | Stop the "Tag!" name tag being dropped or used to rename mobs |
+| `prevent-tag-destruction` | `true` | Keep the "Tag!" name tag in its holder's inventory. See [Protecting the name tag](#protecting-the-name-tag) |
 
 ## Moving from PaperTweaks
 

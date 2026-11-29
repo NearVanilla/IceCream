@@ -3,10 +3,12 @@ package com.nearvanilla.iceCream.modules.tag;
 import com.nearvanilla.iceCream.IceCream;
 import com.nearvanilla.iceCream.modules.Module;
 import com.nearvanilla.iceCream.modules.tag.commands.TagCommand;
+import com.nearvanilla.iceCream.modules.tag.events.TagItemProtectionListener;
 import com.nearvanilla.iceCream.modules.tag.events.TagListener;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
+import org.bukkit.plugin.PluginManager;
 
 /**
  * A game of tag: whoever is "it" hits another player with the "Tag!" name tag to pass it on.
@@ -19,11 +21,13 @@ import org.bukkit.event.HandlerList;
  * @see TagGame
  * @see TagCommand
  * @see TagListener
+ * @see TagItemProtectionListener
  */
 public class TagModule implements Module {
   private boolean enabled;
   private TagGame game;
   private TagListener listener;
+  private TagItemProtectionListener protectionListener;
 
   @Override
   public boolean shouldEnable() {
@@ -43,7 +47,10 @@ public class TagModule implements Module {
   @Override
   public void registerEvents() {
     listener = new TagListener(game);
-    IceCream.instance.getServer().getPluginManager().registerEvents(listener, IceCream.instance);
+    protectionListener = new TagItemProtectionListener(game);
+    PluginManager plugins = IceCream.instance.getServer().getPluginManager();
+    plugins.registerEvents(listener, IceCream.instance);
+    plugins.registerEvents(protectionListener, IceCream.instance);
   }
 
   @Override
@@ -73,11 +80,15 @@ public class TagModule implements Module {
     }
   }
 
-  /** Unregisters the listener and marks the module as disabled. */
+  /** Unregisters the listeners and marks the module as disabled. */
   public void unregister() {
     if (listener != null) {
       HandlerList.unregisterAll(listener);
       listener = null;
+    }
+    if (protectionListener != null) {
+      HandlerList.unregisterAll(protectionListener);
+      protectionListener = null;
     }
     enabled = false;
   }

@@ -189,7 +189,8 @@ modules:
     show-messages: true
     # Seconds a new "it" has to wait before they can tag someone (0 to 86400).
     cooldown-seconds: 0
-    # Stop the tag item being dropped or used to rename mobs.
+    # Keep the tag item in its holder's inventory: it cannot be dropped, moved into any other
+    # inventory, used on mobs or lost on death.
     prevent-tag-destruction: true
   playerstatus:
     enabled: true

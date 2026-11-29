@@ -7,8 +7,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 /*
@@ -18,8 +16,8 @@ import org.bukkit.event.player.PlayerJoinEvent;
  * Adaptations: "it" is shown again when a player logs in.
  */
 /**
- * Tags players hit with the tag item, keeps the tag item from being dropped or used on mobs, and
- * restores a player's tag state when they log in.
+ * Tags players hit with the tag item and restores a player's tag state when they log in. The tag
+ * item itself is protected by {@link TagItemProtectionListener}.
  *
  * @author 105hua
  * @version 1.0
@@ -50,32 +48,6 @@ public class TagListener implements Listener {
     if (!(event.getEntity() instanceof Player target)) return;
     if (!game.isTagItem(tagger.getInventory().getItemInMainHand())) return;
     game.tag(tagger, target);
-  }
-
-  /**
-   * Stops the tag item being used on mobs, which would rename them.
-   *
-   * @param event the interact event
-   */
-  @EventHandler(ignoreCancelled = true)
-  public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
-    if (!game.config().preventTagDestruction()) return;
-    if (game.isTagItem(event.getPlayer().getInventory().getItem(event.getHand()))) {
-      event.setCancelled(true);
-    }
-  }
-
-  /**
-   * Stops the tag item being dropped.
-   *
-   * @param event the drop event
-   */
-  @EventHandler(ignoreCancelled = true)
-  public void onPlayerDropItem(PlayerDropItemEvent event) {
-    if (!game.config().preventTagDestruction()) return;
-    if (game.isTagItem(event.getItemDrop().getItemStack())) {
-      event.setCancelled(true);
-    }
   }
 
   /**

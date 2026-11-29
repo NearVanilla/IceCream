@@ -1,6 +1,6 @@
 # Mini Blocks
 
-Mini blocks are player heads textured like blocks. There are 214, listed in [wandering_trades.json](../../src/main/resources/data/wandering_trades.json), including every mini block from the Vanilla Tweaks Mini Blocks datapack.
+Mini blocks are player heads textured like blocks. The [full list](../../src/main/resources/data/wandering_trades.json) includes every mini block from the Vanilla Tweaks Mini Blocks datapack.
 
 | Source | Cost | Result |
 | --- | --- | --- |

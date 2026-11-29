@@ -1496,5 +1496,1629 @@
     "headCount": 8,
     "name": "\"Mini Yellow Poplar Leaves\"",
     "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQwMTc3MzY3M2FiOTNlMTM5Y2JlMmQyNTY1M2M2YWE2ZmZmMzk5YmUwY2EyNGY3YmM1ODdhMjM2ZmZjOTlhIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:bookshelf",
+    "headCount": 8,
+    "name": "\"Mini Bookshelf\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjk3YmI5NGQ1MTFmNDEyZmI2ODNkNWM3MzkyNGRkN2M5ZGM4ZGZjNjRiNDM5ZjUwNDY2ZjVhMTBjOWFlZDM5MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:mossy_stone_bricks",
+    "headCount": 8,
+    "name": "\"Mini Mossy Stone Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDI1MWNiY2U3MDYxZTdkNTBlOGUwMzg1N2QzMDg5Mzc3MmMzY2E5MzFiYzg1OGJiOTI4ZTEwYWRjZGI4MGQyYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_tuff",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Tuff\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTE3NTdkYzU0MGZmNWY1Y2UyMzBkMzcxMDNmN2U2NWI4Y2YzMDA0MDI0NmZjOGYyYTJhOTFkOTI1M2ZmNjI3ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_tuff_bricks",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Tuff Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWJmNGRhNzY1M2U0ZmRlOTUxZTk1OGI4NDY0ZTM2YjczODM0M2JlOWYwMDQxNmYzMWVlMTEzZWFiZGZjMTM4NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:deepslate_bricks",
+    "headCount": 8,
+    "name": "\"Mini Deepslate Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRjMmMzMTYzZjFjYTZlN2Y0MTVlNTgzNzYzYTZkMjE5OGEyZjg2NDdiYzFmNWE3YzNiMmY5YzkyYjRkMjNiNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:deepslate_tiles",
+    "headCount": 8,
+    "name": "\"Mini Deepslate Tiles\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQwZjUxMGUwYWI4YWYxNWU3MmJlMTI3NjRiZTNmYTQ0Y2Q2NmViZTNlNDllOWIwYTY1N2VhMDFhNTcyOWUwYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:mushroom_stem",
+    "headCount": 8,
+    "name": "\"Mini Mushroom Stem\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWRhMzIzZWJiYzRiMWI1NjQ0ZmVlM2EwZjFlNWIxNTUwMWJlNmIxOWEwZmQzOGQzZTBiYTkwM2Y4NjBhM2MyZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_mushroom_block",
+    "headCount": 8,
+    "name": "\"Mini Brown Mushroom Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTNhMWUwNTAxMjRmZTU1YmE3OThkYWUwYmIwM2E0ZWE5N2RkNTk5NWE0YjQwNWFhZGZlNzk2MDFmZjE3OTg4ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:soul_soil",
+    "headCount": 8,
+    "name": "\"Mini Soul Soil\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZlMjBkZmI3YzlmZjgzYmI2MmY2MzA3MThlNTNjZTAyYTMzM2I2YmI2YjA4ZGM2ZmE4MGEyYTUxZWQwY2E4In19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cracked_polished_blackstone_bricks",
+    "headCount": 8,
+    "name": "\"Mini Cracked Polished Blackstone Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTlkZWVjM2NlODcwZWI5OGE4MDkzN2VhOTcxMzRjMGUzMzdjZDU0NWQ1MWM0ZWI4MDkyOWVmNGJiYTU0MzhmZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:smooth_basalt",
+    "headCount": 8,
+    "name": "\"Mini Smooth Basalt\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODRhZGRmYzcyMzgwNWFiMzYyOGJmYjU4MWRmYjkxZWJkYTAyNTY1YmRiMDZlNmY5YTFkNTFiMzg2NDU5M2I5YSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:copper_block",
+    "headCount": 8,
+    "name": "\"Mini Block of Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ1NzI0YTc5ZjkwZmQxZTU0NzY1ZDc1OTY5MjgxNDZkY2I5ZTUwZmRiODg1OTYyMDFjNGEyMzVjNGE2ZjRlZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:exposed_copper",
+    "headCount": 8,
+    "name": "\"Mini Exposed Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjExMjRjMTZkNjJlMjVlNDQ5ZjVkYmMzMWI5NWY4Yjk4NDZmZTVmMzZkNWRhOWRjMTE1N2JmNjk0MWExMWU4MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:weathered_copper",
+    "headCount": 8,
+    "name": "\"Mini Weathered Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM2Y2RkMjhjMjUxMDMyM2JmMzU2ZTM3ZWZkMTY2OTkzNTIzOTllZTIwYTAxODI5OTg2ZTEwZjZlYmZjYjBhMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:oxidized_copper",
+    "headCount": 8,
+    "name": "\"Mini Oxidized Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTAyNWEwN2U4NjAxYmNhZDhhZDZkYjc4ZWY2ZjYyYjQyZjNkMDA2MjA0NzhjZjAzZjkwMjBhM2UzODkxZDA0ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:note_block",
+    "headCount": 8,
+    "name": "\"Mini Note Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGNlZWI3N2Q0ZDI1NzI0YTljYWYyYzdjZGYyZDg4Mzk5YjE0MTdjNmI5ZmY1MjEzNjU5YjY1M2JlNDM3NmUzIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:sculk_catalyst",
+    "headCount": 8,
+    "name": "\"Mini Sculk Catalyst\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjgwOGQ5MjEzYWY5ZTIyMzVhMDgyOGMyOWZiODA2MGVkMGUzYTdhZjI5ZGJkNWI1YTkyYWI5NjRjZjhhNTRlYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_wool",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkZTQ0ZThmODBlNTY2MTBjMGZmYzY0YzA4ZTE5NDM1MTdmZGFmODAwZjVlZTc1ZWY2OTg2YzVhODk2NmU5YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_wool",
+    "headCount": 8,
+    "name": "\"Mini Gray Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWRmMjFmNTMyMTIyNTY2YWY4OTNkYTI3ODgwYTFiNjA5NWMzNTcxMmYyOWEzNzhjZmVjYzdmZTJiMTMyOGFiNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_wool",
+    "headCount": 8,
+    "name": "\"Mini Black Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQ3MTlmMjFjNWRmYzFjZDgyYWExM2M4N2NjZjhkNDY1MmVjOWUzMjliYjY5ZjM0MDllYmE2NTExYzlkZmMwMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_wool",
+    "headCount": 8,
+    "name": "\"Mini Brown Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWYxMjU5NjU2YjFjZDFhNzBkZmFkOTI4MjlhZmMwOTgyODhlOGU1YmZjNzI0YjlmMmJiNGJiZWIyOGZkYzUxNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_wool",
+    "headCount": 8,
+    "name": "\"Mini Red Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNhMDNjMDZmZmUyMzU2Y2UwMGFlZjViNzA4ODc4ZDJmZTQzNjVhOTdiYzRkYWUxZTE1NDJjMjdiMmViMzBkZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_wool",
+    "headCount": 8,
+    "name": "\"Mini Orange Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWUzMDQ4MGVkMjgzNGY1YjdjYzgxZGNiMWRjN2U0NzY2NzkyNDMwYzQ5ZGFkNGRiY2QxMGE5M2M1ZTE0NTdiYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_wool",
+    "headCount": 8,
+    "name": "\"Mini Yellow Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2RhMjlmZTIzYjY5Zjc2YmM0OTQ3NDEwMjIyNmIwNjk5Y2EyYTVhZDExZjdhNDg1NDJiMTNhZDljYWJhZjg5ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_wool",
+    "headCount": 8,
+    "name": "\"Mini Lime Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjliNDNmODEzZGMxZjhjODUzNDU0YzQ1ZjFlZGU5NGY0Mzg3M2RmNDc0MmNkOTBkMThlYzg0MmZhZmI4ODc4ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_wool",
+    "headCount": 8,
+    "name": "\"Mini Green Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzI0NTAzNjc4MmM2YTdlMjVmZjg0YzUwODdhNjU5NjZkNjUwYzAzM2JhMzdlMDA5NjVlOGI5OTAyMWIzZWNhZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_wool",
+    "headCount": 8,
+    "name": "\"Mini Cyan Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ5ZmVlNDA1MzIzMmFmZmU0YzdiZWMxMTc3MmFlM2JkYTQ0Y2JjZmFiZGJjMzFlM2QwYzA1MGY1MzNlZTA2YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_wool",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4Njk5YmFlOWYxZTAyYTdhNjUxODNiZDAwNzk0ODllNGU2MTVkYWRkY2UzYzkyNjQ5Y2RlZDMxMmIyMjZkYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_wool",
+    "headCount": 8,
+    "name": "\"Mini Blue Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTIyNTdlYjU4MDM4MDMxNDI4ZTk3MjkzOWUzMWM3ODBjYjhjMWY3Yjk1MWM1YmQxZjkzODZmZjNlMTdjNTY4NiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_wool",
+    "headCount": 8,
+    "name": "\"Mini Purple Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg2NWE0MmRhODcxOGYyMzViYTM5NzVhZDNjYjg1ZDlmYjJjNTZiMjc1NjFhNGI0ZDkwYTgxNjZlODA1ODY1YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_wool",
+    "headCount": 8,
+    "name": "\"Mini Magenta Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDA5NTA4NmE4NThmZmJkOGZiNmY1MGE1ZmUzYWQ2MzY4ZjNiYmI1NzJlYTc1N2Y3NjMzM2NiMzM1MDJmOGRjOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_wool",
+    "headCount": 8,
+    "name": "\"Mini Pink Wool\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQ1Mjk2YTc4ZTFlNjlmMzA1MjNkY2NiODAzYTg0NjMyMmNhODM0NjM3ZDI3Nzk2M2UxOWIyMjliN2I4MTQyZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:white_terracotta",
+    "headCount": 8,
+    "name": "\"Mini White Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDc1NTI4OTU5ZjY1OTE3NzE4MDU2NzcwNzg1MzVhODcxMmJmZmYzODNlZWNlNGYyNTAzNzZmYjc4MjZlMjRhZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmM2YjQxNzU4YjZlMWM4NjhkNzE3YWZlMjQzYjQ4YTE0MGExNzMxYjczZDA0ODVlODM1ZjdmMDBmNmE0NDc1YSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Gray Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFkYzIxOTZlY2M3NDA3NWMyOGQ4ZjM5MzEyYzNjZWVkYzVlNjE3YjM1ZjA4MmQ3NjU2ODJjYzM1NWY2ZmE2OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Black Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2JkYTkyYmQ4NDliMTRiYmM1ZDIwNDg4ODM0MDg2NWRiYTM3MmY5YzYzZTAyMzY1YjE0MzcxMDMxZTlmNjE4YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Brown Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzY1OTFjOTJhYzY2ODFiMGM2NWQyMjQ2YzE4OTJlZTkwNTEwMzNkYWVhOTAwZjIwZWJmMDQ0N2YzZTVmODBjYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Red Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmRiZTE1Y2EyNTkzYmZmYTU4ODAzM2QzNDBmYjg2NjYzMTM1ODBiZGY1ODM2MmI1Y2I3MGI4M2JkMTkxYzEyYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Orange Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTc3MzJkZjgxZmRmNmM1OWZjMzI2ZjhkNzM0YWU1YThmZmY2OTgzZmQyYjVhZDlhYmYzMTlhNTAyZmZhNmFhOSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Yellow Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjFkZTM5MGVmODZjYjNlYmZmYjgwZjBlOTY0NTU4NmJmZTA1MWYxMzY5YTMwN2NmYmE0ZjlmYWFiNzMwYjkwZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Lime Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjYxZjA3NDY5NThiMTQyMjQyNGFjZWIxYTY1ZTExMTkwYmZjY2VhYmFlMTM2NDlmNzQ4ZDBiZDBhNmQ1ODVjIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Green Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmU1YTAxZmIyNmExMGFmZDQ3NDJiZGY2YTFlMzYwZGEwMTAwNDBhYzQzMzgzNzExNjUzMDlkNGNlYTZkZGJkZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Cyan Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTM1MzBjMTE3ODVhODE5ODJkNGQyZjI0M2M0MzFkOGMzNWFlNjRiYzJmN2ZhNTY3OTY0YjA3ZDEzZDNiODJmZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzdkOTNhOGM4ZGIxMGQzZDc0ZDUzNTY3MmQwNGZhY2M5Njk2NmVmNDFhM2Y4MDFlYzgxNDc3MDEwNmFhNzgzNiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Blue Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmYyYTlmMWUzMWJiZmJkYmViODM1NWIwNzA5NjVhYjFmZmI1MTRmYTdkYTY2YjE4MmFjMzc5NWEzNTdhY2U5MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Purple Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTA3YzA0OTE4MTYzMmUzYTYwM2VlZWU5MjI2Yzg3MWE5Nzk3NWEwZDgzMzBlNjEzYTJiZDU4Y2E1NzMzYWRmNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Magenta Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWYzMmRhYmUxMzBlMDFkNGY3Zjg2YWQ5ZjY4NTZhODc1ZmU5MzJiNjg2OTgwNDNmYWMxOTNmY2Q1ZDgxNWU0ZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Pink Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY4NzVkMGQ0ZDkyYjE2OWM4NTczNjMyNjlkMDNkZTZkNzMxZWFiZGE5ZjJmOGY2MDk4MjUyZjA5MTU4ZWFmMSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:white_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini White Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDJkODk1Nzg5ZjM4OTQ3ODhhYWRmNjMxZDg4MDRiODRmOWUzZDdkMmI4N2YwNDhlOTM4ODhiNDhlNmVhMGM4YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRjMDRkNmViNWI2ODUyODQzNzBkMDMyY2RiNjljZjJkNGZkMWFlMDA0NTc0ZmI0NDIyZjJiNTU3N2RkMTkzMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Gray Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzc3Mjk1NjJjNzQxZTliNzFhZWViZGIzNjQ1NzJmMDk5YzczYzAyNTZkN2Q4Yzg2MzMxZDc0MTdhODAzYzczNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Black Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWQ0YTMyMWM0YzNiYzdjYzM5MWQ0NWMyZDMwNGE0ZjUyNmJjYWU1YjIzNTY1YTA0MTM1Y2VmODFjZTUxMThjYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Brown Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWQ0ZWFhNTQzMDI3MmM0OGUwODFkMDEwYjRmNDRhYjZmNGFlODQxZTM4OTY3YmE2MDY2MDFkYmMzNTAyNmVjYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Red Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmQyMjI1YmZkNjRlN2Y3YmVjOTZiZDgzMGU1YzgxYmMzMGZkZTk2YmJkYTE2YTBjNWJjZTViNWVjMThiNmUxMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Orange Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGFlYjA0ZGU4MTljMTc3NjY4YzUxMzkyNjQzN2QwZWNjMTY4NGUwMjRkMWQ4NjdhZjQ1OTAxY2I0NjFiYjQ3NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Yellow Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODc4NzI4OTEyNDE0ODUzYTU2M2M5NWNkZjExOWFjNmIyZDQ4NmUzNzg0ZWNlNmJiMTc0NWZhNGI3ZDZjNDAwMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Lime Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UwYjk3Yzc4NWUzOTc2ZWZhNzhhY2M4MjhkYjY3ZTcxZGVhZDliNjY5NGZkZTYxM2QyZTJlN2NhZmJlMWQ1YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Green Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNlODA3ZjBhNmY0OTljZTljY2M2NTAxMGZhYTU0ZWQ0ZTBmZmE2N2NmYjg0OGNkYTE1OWQzZGNhMGEyZGNhNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Cyan Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTdjNjdhZjgxMzdmZmRjZjg3MzU4ZjdhYjZkYTZkMGVhOThhMDk2MDk5NWMwMmU0ZTk4MTgwMTYzNDhlMWY4MSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzFjODk1OTM1MTc0YWM1ZjY0ZWRhZDIxNWNlMGI2YjM4MDEzN2NjNGQxZjM5OWEzZGYxN2RjM2IyZGU0MGJkZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Blue Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjgxZTM3NjMyMjE4OGIxZTk4ODMwOWY5OWEwMTVkOTQ5YjY4ZmZlOWM5ZDczY2I5NzgxMzUzOGQwODY0ODk3ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Purple Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmI3NWU4N2Q1MGNiODk2NmEzYTU2ZjczZDBhMTY2NDI5NDhmZjdkMTQ3OWI3ZDU5MDU0MTU0YmY2YmUwM2NkNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Magenta Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2U2MTdiZWQ4ZTk3ZDQwODc5OTNlYzBjODk4Zjg3NzJjNDUyYjk5ZDhiNGI5YTQ1ZTNlYzQzNDkzMDQwOWVlOSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_glazed_terracotta",
+    "headCount": 8,
+    "name": "\"Mini Pink Glazed Terracotta\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWMxMjBhYzJmZTJiZDdjZGMyZTg2YTUzNDA4NDQ5ZTM4OTkxNTk5NWQ0OTE3MDEzMWE5YzkyMGRlYjA1OTkyZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:smooth_quartz",
+    "headCount": 8,
+    "name": "\"Mini Smooth Quartz\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzkyYjJiMDQxNGNlZTM2YjI0ZDgzZjVjZmEwNzFkODYzODUyNzI0OWMyZGNkZGZhNTgwYmUzN2UwN2M2MGUwOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:quartz_pillar",
+    "headCount": 8,
+    "name": "\"Mini Quartz Pillar\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFlYmYxNzhhNjdmMmVhM2M5ZDg5NmQzODcwZjFmOGNlMzhmYWUwNjBlMDEwYzY5Nzk4YWQzNTFlMzFlNjE5NyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:glass",
+    "headCount": 8,
+    "name": "\"Mini Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmM5ZmRlYjBlMTJiN2MzMWY4YzRjMDYxM2RmNTEwNjdiYjNkMDAxMTVkMjA3MjMzMjkyOTA0Mzk1NThjYThjYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:white_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini White Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjMxMmUxYjkzZTM1NDRkMGVkMDFlMDQ3MTZlNWUyZjNlYThlZDc5OWFlMDI1M2U0YjE4MjRkZThiMzAwMmY2NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTU3OThiODdhODVkYTNkYjY5ZGMxYzgxZjBiMGRiNzM4MDk5OTgzODVkZWE3MDE2MGJiYTVhZThmYTEzNjZmZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Gray Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmFhNzViNjVhNGE1ZTcwZjc1OTczNjE5OTUzNDVhYWE0NzJjOTFhNDc3MWU1OWJmYzA5Y2M5YjljMWRlYWZjMSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Black Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDQ0YzE2NWExNGViMTNkZjZiMDdjODVmMjA5Yzc5ZTIwMDhlMGI2N2FkMGIxNjA5M2IwMDBlZDAxMmNjZjI4OSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Brown Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjhmNzQxOGNhMjBlZjk5ZjQ3MmM1YjM5NWFiMWMwOTQwNTZkOGYzZTU5MTU0ZWQ2OTIwZTUxNTBkYWU4YjVkMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Red Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI1NGUyNDI2ZDJhY2M4NGM1YzY1ODg2OWE4NmQ3YTFjYzlhNGY2MDQ4NjZhYWU0NjdiNWI0OTY2NTQwNGY1ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Orange Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhNTMyYzYzZjY1NWQwMGVlOTk4YTA2MTUxNTY3YTk0NDk5ODc0MzRhNmE4ZTQxNmNmODhmNWJmMzM3ZjQ2NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Yellow Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTA2NTE4MjY4MWUwNWIxZmJhNzQ4ODk4MWI0NzU2Mzk4ZTg4MDVlMDgxZDA1NDcyNmQ4ZWIxYTQwZTEwZWZjMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Lime Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBmNGVmN2Q2YzVkOGRhMzYxODI3NTIyM2JkY2ExNDdjOWNmYWFjNzdkMzdlOGFlODFkNzU3YTU5MzY3NmFjMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Green Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTM2OGFlYWQyZWRiZGMyYjFiZTEzZmRlNzM3MGQwMmMzYmQ3NmZiMWI1M2JmNDUxZjEwM2Y4MGJmZDIzZTFiYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Cyan Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2NmNjc2N2RkMzQ3MzdlOTliZDU0YjY5NWVmMDY4M2M2YzZjZTZhNTRmNjZhZDk3Mjk5MmJkMGU0OGU0NTc5YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjU2NTJlYzMzYmI4YWJjNjMxNTA5M2Q1ZGZlMGYzNGQ0NzRjMjc3ZGE5YjBmMmE3MjZkNTA0ODY0ZTMxMDA5MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Blue Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWZmMmQ1ZWVjN2UyNjIxMDcyZWU5ZTVmOWI3NjRlODlkNzU4Mjc3NDk2OGNmNjc5ZjRhNjM5M2Y2NTcwMTAyMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Purple Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRiZmU5YzQzMGFmNDQ1M2JjMWJlYTNmZGMzOWNhY2Y1YTQxNTkzYmYyY2E4NDJkNjRhOWViNjA4YmJlZmJhZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Magenta Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzM0NzQ0OGVmYTk0NTNlMTRiYzhmYjdkNjZmZDdhYWRmMTg2NTBmZmNhZTA0OWE4MWI4NGE3YjM1YmU5ZGJmOSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_stained_glass",
+    "headCount": 8,
+    "name": "\"Mini Pink Stained Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjYyNzM3NzAyNTJmNWE2MGI0YWYxZDAwNDYzYTlhYTE5NjNlMzIzODhhZjFlYjFhMTFiNWE3YjcxNDJjNjU2MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:ice",
+    "headCount": 8,
+    "name": "\"Mini Ice\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmE4M2QxYWFjMDY2ZGZkN2Q2NjhhZjFmNmIyZTUyMDE1MmFlYmI2MjQ1MjRhMGY5OWQ1MDkzNWJhM2Q0ZTIyYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_ice",
+    "headCount": 8,
+    "name": "\"Mini Blue Ice\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTgxYjRmNWYzZDk5NjcyYWIxYTM5ZjVmNDEwYmQ0ZDRmZDkyNTQ4ZTA3ZDE3YmRmMGQ0ZjFmNTdkY2ViYjVjZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:sulfur",
+    "headCount": 8,
+    "name": "\"Mini Sulfur\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI5NjFlNzE1ODY4MTIyZmQ4YWZiOGVhYWYzNDVhZDJhNmI2NzFjNzdmYTViYWJiMjI0Y2VjZDM0OGQwNmE3OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:polished_sulfur",
+    "headCount": 8,
+    "name": "\"Mini Polished Sulfur\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzhjNDNiNDZkOTQyZDQyZjE5NTcwNmQ0MmI5NTZjMzg0ZjhkYjNlM2Y3MzEwZGU3ZDc2NDJkOTliMTQ0NDNjOSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:sulfur_bricks",
+    "headCount": 8,
+    "name": "\"Mini Sulfur Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmJhNjE0MzA2ZDUxOTE1OTM1ODcyMDhmM2NlMjUwNzM3M2RiMTY1MzViMmY1OTMxYmRlOTgwYzlkNzJlNDI3NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_sulfur",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Sulfur\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzJiMDJhMGI5ZjMzZjAzODc1YTVjM2RjMTBjNWMzZDJiODdhMDg3NTUxNzZkNjMxZWUyYjE0Yzg0MjIwZGFhZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:potent_sulfur",
+    "headCount": 8,
+    "name": "\"Mini Potent Sulfur\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2FkMDMyZmI2YjY4MTY5NWYzOGVhNTI4NmU3MTlmYTY0ZjA3NjI5NDY2ZGNmZmM2MmEzNDk0YTNiZmZlYmI1NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cinnabar",
+    "headCount": 8,
+    "name": "\"Mini Cinnabar\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQ5NTVhZDY2NzlmNDVkYzBiNzJiNzJiNmJmYzg3Y2Q3MzQwYTRkYTJiNjhmOWViNjgxM2U1YjI2NTYzZGE4ZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:polished_cinnabar",
+    "headCount": 8,
+    "name": "\"Mini Polished Cinnabar\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzg2N2JmMmMyN2ZlYTk3Y2E0NGJjYWZjNjZkOWE5YThjYzA4M2VkODVkOWQyYWUyNjNmYzcyOWNkM2YzNWQ5YSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cinnabar_bricks",
+    "headCount": 8,
+    "name": "\"Mini Cinnabar Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWE1ZGNhYjk5YmIwYTYxZTY3M2UwYTY3NzMzMzM1NWRhMDY4ZjljOTMzMGQyODVmMjMzMzFkYzNmZjVjZGI2NyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_cinnabar",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Cinnabar\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDBhNjIwNzAyNTlhN2QyMDRiNzBkZDc4MDAzZDlkNDZiOWI0ODQyNjBiY2U0NzQ5ODA3MmQ5YzY2N2I3MTAyIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_poplar_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Poplar Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWRmZDZhMjlmNTdjM2RjNGNmODU2MjU5YWQ4ZDA1MjMyMWY3NTZmN2RhODBjZjZkNDRhMTYxMTkwMmVjYWNmNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:poplar_wood",
+    "headCount": 8,
+    "name": "\"Mini Poplar Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDdkYzhjNzBiOGFkMmRlMjhiMGNlNTdhZWZjNzk1ODZlNDlkODQ1NGZlOTczZmRhYTMzYzVhNjIxYjNlNDY2YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_poplar_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Poplar Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjIzZGU0MGY0YTcxMDgzZDI0YWE3NjA4ODRlMGEzZmZjODJmODZiN2VjZTg2ZjExZjg5ODVlZjZjNmUxMzhjOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_copper_block",
+    "headCount": 8,
+    "name": "\"Mini Waxed Block of Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ1NzI0YTc5ZjkwZmQxZTU0NzY1ZDc1OTY5MjgxNDZkY2I5ZTUwZmRiODg1OTYyMDFjNGEyMzVjNGE2ZjRlZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjExMjRjMTZkNjJlMjVlNDQ5ZjVkYmMzMWI5NWY4Yjk4NDZmZTVmMzZkNWRhOWRjMTE1N2JmNjk0MWExMWU4MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM2Y2RkMjhjMjUxMDMyM2JmMzU2ZTM3ZWZkMTY2OTkzNTIzOTllZTIwYTAxODI5OTg2ZTEwZjZlYmZjYjBhMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTAyNWEwN2U4NjAxYmNhZDhhZDZkYjc4ZWY2ZjYyYjQyZjNkMDA2MjA0NzhjZjAzZjkwMjBhM2UzODkxZDA0ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjcxNDAyNWE1NTdlMzMzYTlkOTU1ZWE5YjNiMjExMTExOWE4OWUxM2ViYzFlMjk0ZTMwMDYwOWM2YjMzNjRjIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTM5ZTU5YzE1MjMxMmRjZjZiN2VlYTU0Mjc3N2UxNjRkZWNmZmFkYTcxYTkxOGI1ODRmOGQ4N2I5NmYyMGYxNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_oak_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Oak Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWY0ZWE4YTkyNDhlOWQ4M2FlZDdlNjJmNTFlMTZjOWQxMGMxOTczYjMxY2Y0OTM1NjFiNmFkODI4YWUyZGNiMSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:spruce_wood",
+    "headCount": 8,
+    "name": "\"Mini Spruce Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBmNTU4ZWJmYjAzYjZmMjA2NzZlYzFiMTIzYjVjMDY3MzlkNTUwMzU0MWYxYjIzOTMwODBmODA2ZjVhZmE4NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_spruce_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Spruce Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDYwNzRkOTQ3OGVhNTdhZmY0NzFhMjc3YzUyMDcyNWU0ZDI1ODk1YjVlOThkNTMyMGU0ZTc4YmM1ZjcwN2M0NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_spruce_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Spruce Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM1NDY0MjViYTA5ZGE5YjQ3OGIzYWJlOWYzZDk5ZTAyNWNmZWViYTZhNTBjZjYyN2JkNTcxYzYzZDBhOWFhZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_pale_oak_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Pale Oak Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzZmZmYzMmU2MjExNjhjYWYyNDQ0ZGUwZGE1NzdlN2Y5MmY3OTM3Y2Y0MmM1NTk5ZWZlMTE3ZDZjZDExNDUwOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_acacia_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Acacia Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjVlN2EyYTBlMGRlMDUzOTcxNzQxMDlkNTRkMGFmYTY0NDcyMTA0MDU0YjJhYjA0NTI4MzQxMTgzNmJlYTJlNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:acacia_wood",
+    "headCount": 8,
+    "name": "\"Mini Acacia Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGE0Yzk5YTNiYzgyMWY4YjFkZjhiYzczMmUwM2UwZjNhZmEzMjY1ZjUzZjljOWVjZTNlZjY3YjU0ZDY1ZDdiZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_jungle_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Jungle Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2E1ZGRjMTdiMGNmYjIwMzk2NTk3MGM1ZmVhMzFlMDgyYTBkNmJiZTVjZTM5MzQzMjM5Nzg1N2I4NTQ3ODE4ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_jungle_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Jungle Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg2N2E3YjExNTFiYTU2MmU0YWVkNTcwOTAxZDM1MjQ5MGEwNzdkNTlkMTcxMWZkYTI5NGQ1YzgxM2UyYjViYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:jungle_wood",
+    "headCount": 8,
+    "name": "\"Mini Jungle Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2U5ZmU3NmMxMDQyOTVlYTExMWM3YTMzZDcwY2MyY2Y1ODEzOWJlMTc2OWJmNzJhMDliNzA5NzUxMjdmYTg5NiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_birch_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Birch Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODY3NjVkOTk4NWI5YmQ1OWJmM2NhZGVmZGYxODViYWQwM2NlMTZiYmNhNjkzZmVlYTY4NmY5OTcyNTljZjZmZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:birch_wood",
+    "headCount": 8,
+    "name": "\"Mini Birch Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVjMDIwMjk1Nzg5NGI0YWZjOTcwNzZlYTg0NThmZDQxMzkwMjBkOGQyNGE3YjNjNmRhNDk5YmFkZDU3NTM0MCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_birch_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Birch Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM5ZjE3Mjg1OGVjMjIxYzk4MDdhZDk1NjcwN2NkMDhiN2EwNTBiN2RkODFjMWM4ODA2MzhiNjQzZTJiZjM0NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_acacia_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Acacia Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ4YzVmMGExZmM5ZWMxYTk1OGQ2NzM4ZmE1M2FhNDI1ZjIyNGNkOTUyYzk4M2RmNzY5OGRhMDkyZDEzMmQ3OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_dark_oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Dark Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGRiN2IxZWYxNTQ5NmZkYjFjYjRjM2VhY2IwYzAzZmZmMTExZGI2ZGFhOWU4NDI0Zjc4YTA3NzVmOTYyY2M3MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dark_oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Dark Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjgxM2FkODQ1YzMwMjZiZjAxZTBkZDg5YjI5MTVkZThjYjczNGNlNTU4YTYwMDAyM2I2MWMyZDQ5ZmZhZTg5ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_dark_oak_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Dark Oak Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzg1ZTEyYTNlZDk3NzczNWI0MWVhMTk4ZTM2ZjFlY2ViMzFmNmIzODg3MzhhYjNkNGZhZGVlNmZiZDY0ZDlhZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_pale_oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Pale Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzYyODhiMTg3MzI2MDk4OTQ5ZjkzZDIyNDQ4NTlhMWU4MjdjMDg4NmM1ZjIzM2MzYjhmMWRjYzI0OWUyMDRkYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pale_oak_wood",
+    "headCount": 8,
+    "name": "\"Mini Pale Oak Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2YxNTY0MDNjMDdmZmExYmJlZTU1Njg4NmNiYTQyMGJmYWJmZmNiZTgwOTdiMGY5ZTRjYjA1MWZkMTYzOGNiNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_cherry_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Cherry Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZTdkNTViNGU2NDExMTg5MmQ5OTBhYjE0YjgxMTdjZmRiY2M0NTdhZDRmZjc4YzQ3YjFhYzNhOGI4NzYxYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cherry_wood",
+    "headCount": 8,
+    "name": "\"Mini Cherry Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY2NzE4OTkwYmNlNWMyZjVjMjVkYTNmMjkwOGRiZWFiMTMzZjUyMTk1ZGRmMDRmNTI1MWIyNWZkOWVkZDk2MCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_cherry_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Cherry Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjU2YzA0ZTVjNzJkNGM1ZmJkNjMxNjgzNWE0NTJmMDAxYzIwZTg0ZDJkZGJlZTg0YzY0NDcwNTg0NGI0ZjQ3MSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_mangrove_log",
+    "headCount": 8,
+    "name": "\"Mini Stripped Mangrove Log\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzlkM2NjNThiMTZjYTgzY2M2ZDlkOTU3NDAxYTU1MTg5ZmZkZTE2M2IzMjFlYTA1Njk0MTcxYTkzMzFhZmRlYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_mangrove_wood",
+    "headCount": 8,
+    "name": "\"Mini Stripped Mangrove Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmU5ZDVkNDdlNTE4NGU1NzVjZGEyMTZmNTZiOGJiMTQzNzg3ZWQ2ZTdiZTdlYzhhODFjZTU5NDU0YjIwZGYwMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:mangrove_wood",
+    "headCount": 8,
+    "name": "\"Mini Mangrove Wood\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNkZWJiMjlhY2JkYjk4MWI1OThjZGNiNmUzZjJhNTA4YzRiY2M3YmFhYzUwOTkyN2Y0MGFmNzU2MGZmY2MyYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:oak_leaves",
+    "headCount": 8,
+    "name": "\"Mini Oak Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQxNWE4ZTNlYWNjZDAzYzM1MDJiNmY5M2MyOTM1MGQ0ODZjMmE4OTAwOTVhYjE4M2Y4NDExZGRlNjA3MzUzIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:spruce_leaves",
+    "headCount": 8,
+    "name": "\"Mini Spruce Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNkOGY5ZTU2YzAzZjU3NmY1NmRlZGJlZDIzZjE4Y2FhOWViODkyYmQ3ZWU5OTJjNDYxMTEwMjFhMzI3ZjUyMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:birch_leaves",
+    "headCount": 8,
+    "name": "\"Mini Birch Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTlhMWFiYjRmODczZTlkOWI3MzFjMTcwMTYwYTUzNzRkZTYwZDVlM2E2MDMwYWM3ZWU2YWVjN2RjYzMxMDZmZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:jungle_leaves",
+    "headCount": 8,
+    "name": "\"Mini Jungle Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzk1ZDcyMTAzZmM1NGY0MzQ2ODgwNTA1ODUyMzNlNzQxYWUyYzkxOTA1MDE4NDMzMzdhNmVmNzI3MDE0NzdlOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:acacia_leaves",
+    "headCount": 8,
+    "name": "\"Mini Acacia Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTYxNzMyZmZlOWM2MThiNGNmMGU3Y2ZhY2YxYTUxMTcxM2NjM2FhNTQ5NjQ5OTVhN2Q0NjVlYTVjMTZjZDE1NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dark_oak_leaves",
+    "headCount": 8,
+    "name": "\"Mini Dark Oak Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRmNDU5MmI0YWJmZTRiMjE4NDVlMTlmZmFkNDViNWZmNzAxOTMzMjY2ZDQ3ZTRhMzJkNDczMDg5ZWYyNWIyYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:mangrove_leaves",
+    "headCount": 8,
+    "name": "\"Mini Mangrove Leaves\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZhZjlhYjcwYWQ0MDcxNDhlMmFlMGI0YWY4MWVkODE3YTBiZjk5Y2U2YTA4N2I2OTI4NmVjNmNhYTAzYTM5ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:crimson_hyphae",
+    "headCount": 8,
+    "name": "\"Mini Crimson Hyphae\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJiZjU5ZjAzY2Y0MTIwZmIxNjMxM2M2NDk5ZmJmOTI1MmE0OWI4MzFkZWM2ZTE3NjQ3YWFmY2VlMWJkZTRiZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_crimson_hyphae",
+    "headCount": 8,
+    "name": "\"Mini Stripped Crimson Hyphae\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIzOWI1ZDg2MjY1MDZiYzhhNDg2NjU3NWRmODAxZDRjYWRlNmIzNTc4YWZlODRmZjYwMjc2M2ZkOWQxZmM1ZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:warped_hyphae",
+    "headCount": 8,
+    "name": "\"Mini Warped Hyphae\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZhYzA2Y2RjZDE5YWE4Zjg1M2QzZDZjMzA1ZTJiZGY4YjU0NmUzZDVlOTQxN2U4NWJjZWJlM2Q4ODU4Mzk3OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_warped_hyphae",
+    "headCount": 8,
+    "name": "\"Mini Stripped Warped Hyphae\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjc3Y2M5MWM2YWFlNjQ0NzM2MTNhNWQ3YzgxNTQzZjE4NjM5ZmI4NzllZTVlMjM0ZWRhNmZkYzlhYzZhZTMwZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_bamboo_block",
+    "headCount": 8,
+    "name": "\"Mini Stripped Bamboo Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI2MDU4OGIxN2RhMzEwZTczOWVhYmUxMGI3YTU4NmM5ZGFjNWUwMTIxMTYxZWFmMThiOGFiZjY3NjRkY2MyMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:bamboo_mosaic",
+    "headCount": 8,
+    "name": "\"Mini Bamboo Mosaic\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWE3YTZlNzg0NWQ2NjdmODI5Mjk5Yzc5MTc1N2QxMTA2NTUxNzg3ZGNiZDhjYmE3ZWJmMDgzZTVjYTk4MGRmNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cracked_stone_bricks",
+    "headCount": 8,
+    "name": "\"Mini Cracked Stone Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI1OTVlMTVjYWZkOWQzZmE1NmM1ZjRhZjA2YjRkOWRmNTNjNTQzNjQ0ZjUyYmE3ZmVkZWEzYjVjYjk1YjA3OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cracked_nether_bricks",
+    "headCount": 8,
+    "name": "\"Mini Cracked Nether Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTgzYjc3MDgyNWY3MTdmNzUxN2U3ZmI2ZjgwYjBjNGJkMWE4MGExMmFkZmQ0NDZkMjBlZjlmZTgyZDY2ZjUxMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_deepslate",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Deepslate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTM1MWRjMzJmZTBhNTI0ZGU2NjY5NmExYjI4Yzg5YjU5Yzc2YTdlZmRhNjljMmNhMWY4ODdmYWEzOGNhOWZiMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cracked_deepslate_bricks",
+    "headCount": 8,
+    "name": "\"Mini Cracked Deepslate Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIwMjVjMjdiZDFlNTdmMzI1ZGQwNDFmMDM3OGFkYWZiNDIzNGIzZWI4OTlkZWNiYWFkM2MyOTYzOWE1NzllOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cracked_deepslate_tiles",
+    "headCount": 8,
+    "name": "\"Mini Cracked Deepslate Tiles\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTIwYTllZDQ5ZGYxZGE4NTFlYzg3NzBhM2Y0NmY3MjQwOTFiNTUwZmY5ZDIyMmNkMjNkYzQzNGEzOTNmZjYyMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:smooth_red_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Smooth Red Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjUyY2JlMDRiM2I4YjYxMGI0NjU4YzVmZDE3YjMyMGE3MzhiYjRlNTI4NzM0ZmYzZTkwMTkwNjQ5Yjk5NjlmNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTRlOGRjMDg2NWNlZDM4N2QxZjRlYzA5ZWUzMmFjZGZmNjk5ZmYyNjczMDZhNWViOWI3NDVkMTMxYzRiZWZlYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cut_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Cut Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGM0MGYzZDliNjg0YmZkYTFkODdjNTAwYmQzZjE0ZDc5ZWY4M2EwZWU3MGUzY2I1MzM5MGRlZGU3Mzc5OWU4NiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cut_red_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Cut Red Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTMzNWE0NTEyOTE2YzI2YzM5NDBlMTI4OTk1M2E3YTUzMTJhY2JkYTE0YjRmMzcwZjQ5Y2I2OWEwMjUwYzVmNiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_red_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Red Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmZjMzE1OTVhYjU3ZTg2YWVmNzNhNGE5MjFmMzJiOGY4MDdiZGViMTE2NDRhMjY4YTEzYTk1OTMzNThlNjg5OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:smooth_sandstone",
+    "headCount": 8,
+    "name": "\"Mini Smooth Sandstone\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNmZTI0YTkxZTE0OTQ0ODYxZmYzN2M3YTYwZTE4YzVmYzU0YTQxYTg1MzFmOWJhNjEyNGQxNTI5MjI0OTgyNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_quartz_block",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Quartz Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWYyOGJiMGI1YTJlYzM5OTlhMjhlZDU1MGU2ODY4NDJlZDE5NWU5NzRjYjAyZjQzM2EzNjllZTU5NTdhMmI2ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:quartz_bricks",
+    "headCount": 8,
+    "name": "\"Mini Quartz Bricks\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmVmN2Y0NmY5ZGEyNzAyN2RjZmI0NjVjZDc5OTE4ZTU3ODg3YTU4ZmNiYTdmMWZhZGUzOGUzM2IxYmQ2Y2ZkZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purpur_pillar",
+    "headCount": 8,
+    "name": "\"Mini Purpur Pillar\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWE4MmFmNmE2MTJkYTU3ZWMzYmRjZmVhZDhlMDIxODM5NWY2YmNmZjY5MzdmZDM2YjQwMDk0YjVmZGQzZGEwNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQwNDEyNTM0ZmQzMThhMjQ1MDlkNDgwYWJlNmMxMWYzYjA3ZWVlYjY1MmMzNjllODBkOTY1N2Q0NWM0ZjlmOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:exposed_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Exposed Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBkN2ZjYjRlZGFkMTBkNDBjMTI2YTEyNDJlNDgxNzg4NzA5YmRjNGE3N2E3MGY5MWU0YzJjMmY3NTAzMjk0NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:weathered_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Weathered Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjFhY2UxNjVlZTAwMTNlNWFkNmM1NmFlMzc5MjM2NGY0YjBiZWQzOTczODAwNjViZjg2NzM5MDZmY2JiZWFmNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:oxidized_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Oxidized Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzBlNDZkZmQyOTM0ZTkwNzdkYmZhYTdjYjI4YjkzZjZkMGEyNmNmZTYyM2Y3ODg2YzRlODkzMGNhYjYwOTExNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFkYjhhZGQwZDBkOTNiNjJjZWM0ZTE2YmNmM2M5MmU5ZWZmODRhNjVlZTI1YzEzYTAwZjlhZmI0NWFkZTU3MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:exposed_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Exposed Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzE0YzliYzU2Mzg4NjViZWMzMTY5MmZjMmZkMjY4ZWU3N2QzNzM3MDFiNDIwODdjZDQ5ZGQ3ZTJjYjBiNjE0MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:weathered_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Weathered Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg5ZTYyYWQxZWE3ZjM3YWYwOGZkOTAwNDNiMGU3MTY5NjA2YjlhZDI2YzhiOWU3ZWVlZWUzZTZkNzE3ZTA3ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:oxidized_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Oxidized Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjFhNjVlZDRmYmNlY2RlZDZhZTNmMGQ5ZjQwZTYwYTczZWFjYmMxNzNhODY3NzA0Mzg3ZWFlMTdiZGVlNTdkMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:white_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini White Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWYzZWFmNGMxNWFkNjdjNTFkZmY5MDk3YmQ3YWJkNGE4MmJhYjdiZWQ4M2FiNzdhNjE3N2YyZTU3YiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWE0YjBlYWY1MjY5YTM0ZTI3OGNhZThiYzVjNmNiMTEyMDIzNDRhOTRiZDhmNGE3OWFlNmI4MTJjZDZjZmYifX19"
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Gray Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzZkYzZkNDI0OTU4MTdiOGQ0ZGIxMzExMTE1ZDFmNWNmYmVkZTY4MzIxOTJiNTJmMzJkNDhlZjdkOGI1ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Black Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM0MmI5YmY5ZjFmNjI5NTg0MmIwZWZiNTkxNjk3YjE0NDUxZjgwM2ExNjVhZTU4ZDBkY2ViZDk4ZWFjYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Brown Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjc5NWY5NmRlMzYzNDFhMmU5YzNmYWI5NWFjZjhlOTJmZGUzZGJjOTlmMjE2NjUxOGE5MzdjY2NkZDZlZDEzYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Red Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjlhNTFmMjdkMmQ5Mzg4OTdiYzQyYTNmZTJjMzEzNWRhMjY3MTY4NmY1NzgyNDExNWY4ZjhkYTc4YSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Orange Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODViZWMxNTc0ZGUzNzNkZmI3NzVhYjU4YjJjMWU0NjIxZDkyYzZkYWFjN2M2YTc0ZDc4ZmI3MGZmZjRkMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Yellow Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjdhOTk2NGY1NzJmZDAzYzMyZGZhMjU4NjE1NWZhM2QxMGU2MjdkZjc3OWE0MWYyNjJmZGU4MmJmYjQxYmEwIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Lime Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWNiODFhMzVkMmI0OGQ1ZmQ4MTI0OTM2OTQzM2MwNzhiN2M4YmY0MmRmNWFhOWMzNzVjMWFjODVmNDUxNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Green Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjZkNTNhNTc2ODVmMjVmMjkzYzdlOWM3YjQ0MThkNDUyZjY5MzFjNTNhOTg0OWEwYjNjYTEwOTM4NTU3NyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Cyan Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDgxODk5ZDA3ZWQ4YTU0NDFiYjNmYWYxZTE5ZGNjOTc1MzdjYmRmOTFjNzAzZWJmODVhYzMxYzg4MTk4ZmMifX19"
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjllNGEzOTliZWZkOTY3ZWMyODJjNzE5ZmJmZDY0NDg2MzI4MTM3NGRjYjgxMzdhNzJmN2M0ZDAxM2E3M2YifX19"
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Blue Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWRhNzZkNmRkY2RiYjQ5NzMzMzIxNTU3OTZjMDMwY2ZhMmZlODU1Y2U1MzllODEzZTU4OGM2MWQ0ZDZiY2E1YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Purple Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmM0ZGM4MzM4NDE1YjJiOTg5YWI3OTQ5NTk4NmVjNzg5NWFhMDM2NzlkMmJjZGQ2ZDllYmI2MzNiODdmYzQifX19"
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Magenta Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTgzNGU3ZWZhNDg0MmFlMGUzMTk0MjE3ZGU2MmZkYzBiZjljNzJkMTkzYTE2MDIwN2QxYzM3NDFkN2RhIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_concrete_powder",
+    "headCount": 8,
+    "name": "\"Mini Pink Concrete Powder\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGYzODdiNjlmOTRmZWVhMjU2NzFmYzM5OWViNzVkYmVhYzYwZjUxMmE0YmZlNzhlNDU0MTcxZWUzZmMwIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:white_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini White Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmI3NGFhOGE3NDRhZmIzMjU5MTgwODRhOTgzYThmZWMzZWNlYzk0ZDdlMjZjYTc0NTcxY2RiNWU5NjUwYzAifX19"
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_gray_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Light Gray Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTU4OTM3NTFiZDczMzRhNmZiNWUyODI4YzlhNTE2Y2FlZGNiNTliNDk5OWJlZWQ0Y2ZjNjU4Yzg3OTFhN2RkYSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:gray_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Gray Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODAxMzk4YTY5MWFiYjg1NWNjZTFjY2I2YmQzYmFkZTUwYmEyNWJlMDEyY2FiZWYzMWZiZGYwM2FlNDliYzg4NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:black_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Black Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDMzOGU4YjdlODE5ZDM1NDY2ZDg4YWRlY2JiNzM4Njc4ZjZkODI5NmZmNjk5NWZkOWI2NTdlYzUwOThlZGM4YSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:brown_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Brown Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGE1OWQ4YmQ4OGRlOTRmYjhjYmYyMzUzNDA1NTgyYzg2M2JiYmYxNjVkNDI0ZmQzM2ZlYTFkYTQ2ZjZiYTFhIn19fQ=="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:red_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Red Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzg5ZmZjNGU2NjgzN2NiY2Q0NTc4MjM0NjgxOTY0ODc4MmM5YWYwNTY3Y2FmMDRlZTFiYTkxY2JiODFlOTViMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:orange_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Orange Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBmYzk4MTk1MDBmNmQxMWEwM2IzMjJhMmZmM2I2ZjU1NDg4Y2MyMzI4ODRhZDZmNDczNjZmZTU4MGEzYmE0ZiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:yellow_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Yellow Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjU3YzNhZjQ3YjYwOWE3YTI1NTI2Y2ZlYWFlNWFjNDRiMWM2YmI3MDgyNzM5MmI0MTcyZDI3MWQyZjU4M2I0OCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:lime_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Lime Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWIwODRlODlhNzBkNzA5OGI2OTQ4MzRlNTM0OTY3NDE1NjcwYjgwODM3YWZiOWJiOWY0YTI2ZmZiNzk3Zjg5MSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:green_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Green Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzhlM2Q2YWE5ODgwYjViYTYzMmUzYzJmNDc2NmMzMDcxOTM2MDczYTc1ZGNlZGQ0NDVhZTdhYTU3MmE1MDk4ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:cyan_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Cyan Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2E1YmMzNDFlZmQ3MGM3Y2U0ZDQxYjY3N2EyMDE3N2EyZDRlMGNlMmJkYjU1YmUyNjljZmUzNjRjOTc0YWM1YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:light_blue_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Light Blue Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTMzMzZkNzQxNjI1ZGMwYWY0NjAyNGE4YzY1NDMwN2U1Njk1ZWZkMzc5YjE1OTY3OGFlNjVjZmEwNGEyMzkxNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:blue_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Blue Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjI1ZGM2OThjNTMzMmI1Njc2NzQyNWMwNWE5NDVlODczZTYxMGI0NjFlMjYyOWVmNDk3MmJhMTBmNjE0Y2FiYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:purple_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Purple Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWM0NmUyZTkzNmRjY2IwZWRjNzAzNmJiNWRjYjEyNjJhYzAwMDYzODUxNWVmZTM0ZmZiOTdkYjY4NzY0NjIyMSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:magenta_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Magenta Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQwMmIyZWU4OWIwMmFiOWIyYWEzNjIwYTgwMzU2ZWFkMGZkNDE4MzllM2FlNDdlYzZhOGVhODc3NGJlYzliZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:pink_shulker_box",
+    "headCount": 8,
+    "name": "\"Mini Pink Shulker Box\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmYyZGM1OTRhYWMzNjlmZmQ4YTkzZDQzM2IxNTNhMzE3N2U2NGFmYzBiNjA0NzYzNTk2NzMzYTE5NGM3MGU4NyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dead_brain_coral_block",
+    "headCount": 8,
+    "name": "\"Mini Dead Brain Coral Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTNjOWYwZjczY2U1MzhmODY0ZmVhOWFjM2Q4ZGExODVjZDc0ZTRlZWY2NWRjNTVjMDdlYTgxNDUxZTM1YWU5YyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dead_bubble_coral_block",
+    "headCount": 8,
+    "name": "\"Mini Dead Bubble Coral Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzZlNmFjNjViOWYwYzdhZWY1ZDhmYjI0Mjc1M2E2YjJlYTQ4ZWVjYjdhNzI3MTVkYjQ5NzQ2ZGQ4YTgyN2EwOSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dead_fire_coral_block",
+    "headCount": 8,
+    "name": "\"Mini Dead Fire Coral Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDA3OWVhYzNiNWJmYmE3YTc4NWE5OWVjMWE5ZGI5M2RkMmM3NDg2Y2RkYWRkNzUwNzgxNGI4NjI3OThkMjYwNCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dead_horn_coral_block",
+    "headCount": 8,
+    "name": "\"Mini Dead Horn Coral Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTNlYTc2NDVlZjU4NTNkZDQ5ZjE5MjAyOGIwMjIwMDc0ZDgyMGUwMDAwMDVlNTk1NjQxNzk3N2ViNWI3OTM1NiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:dead_tube_coral_block",
+    "headCount": 8,
+    "name": "\"Mini Dead Tube Coral Block\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzgxODJkNGI3OTFiMmY0YmU1N2U2YTM4MThmYzhjNTdmY2QxZDFlY2I3YzExY2I5ODNjMmFlMDk4ZTZiMmMyMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:wet_sponge",
+    "headCount": 8,
+    "name": "\"Mini Wet Sponge\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjExYWIzZjBmNmMzYzg0OGMxNjk2YWJiOTU1YTdiZmRmOTRhOWM5MDIzMDM1ZDc5ZmQxM2Y0YmQxZTFiZDcyMCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:coarse_dirt",
+    "headCount": 8,
+    "name": "\"Mini Coarse Dirt\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTM1MTEyOThkN2ZmZDRjOWJhNmY4ZGNhNzFkMzNiMWQyOTE2Y2VjMzExOGRjNGFmMDFjNmRhNjk1NjcwMjczZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:rooted_dirt",
+    "headCount": 8,
+    "name": "\"Mini Rooted Dirt\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzYwODk1ZjIzYTYxZGNmYWQzMzliOTJmMmQxNzI5ZDEzNTI4YTg2YjJjYTUyNjdjYTlkZmRmYWU4ZWRkZmZjZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:mangrove_roots",
+    "headCount": 8,
+    "name": "\"Mini Mangrove Roots\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjE1ZmMyMmNjYTM4M2QzMzhhZjhkYzMwNmY1NTE5NTZiNjc5MTMwMzIzYzgyODk4NzBhYzJiNTRhMTVhOTM5OSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:muddy_mangrove_roots",
+    "headCount": 8,
+    "name": "\"Mini Muddy Mangrove Roots\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGE0ODcxYWNmNzY3ZWU3NGEwMzU0MTFkOWYzOTczYjEzMjRiMTcwNDA3MmFkMTVlZDE5NzY5YmE1ZmUxMWNkNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:chorus_flower",
+    "headCount": 8,
+    "name": "\"Mini Chorus Flower\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMThlYTZmZGMyYzcyN2QwNjQ4NTRjMTFlN2IyNGZjOTY4NWYwZTEzMzM5ODIyNmU2YmVlY2RmNjdiMzIyNGVkNiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:carved_pumpkin",
+    "headCount": 8,
+    "name": "\"Mini Carved Pumpkin\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM1MzRkNzE4YjNhYzJjNGQ4NGU5YTBhN2RjNTQ1NThlYjAyMTk1ZGY4NDhlOWMxNDEzNDMxYTdkYjRkMmRiYiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:jack_o_lantern",
+    "headCount": 8,
+    "name": "\"Mini Jack o'Lantern\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmMxY2YzODExYmIxZDc2MzNhM2UxZDgyY2QxOGEyNTYzN2M4M2IyNTZiYjJlYzhkMzg5MDNkNGQzMjIxNDk0ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:tinted_glass",
+    "headCount": 8,
+    "name": "\"Mini Tinted Glass\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWExY2VhYzk3MjE3NzEyMzVhMzM3YjI4ZTFmOGIxMWZhYTQzMTI4Yzk1NjdhZmExZjVkMTEwZGRiZWY1NmJmNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:beacon",
+    "headCount": 8,
+    "name": "\"Mini Beacon\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzUyNzIzYWEwNjM3ZWE1MjA0NDQ3YmU1MzYxNTFmNTI5ZmU0OTA2ODI2ZDhjMDY2YzRkY2M1MDA3OWE2NDQ2NSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_cut_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Cut Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTMxYzU3ODM3YjhjMzdlY2RiM2RkZDlmM2E4ZGMzOTVhNzEyYzI1N2ZhZjE3N2Q3ZmU4ZDNmNDRlZjQ3NTkzMSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_cut_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Cut Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0YmQ2ZTc4MWFhMTU1NmNjZGZmMzIyYzE5NmM5Nzk5MWVhOTUyODI4NDhiZTkwOGYxYThkZGNhOTJjYmViMiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_cut_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Cut Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZhOGZjNDM3MThhZTgxZDU4M2M2NGIyOTA0ZmE1ZmMwMzBiMWJkYmVjMmFmNjYwNTA5OWRmMmZkMmYwMGE2MSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_cut_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Cut Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YTk2ZTZlMGJkMGIxZjRkZDY0MjdiNTVjMmE2MGM5MDUzZmUwMGE2ODI5NTc1MWZkY2E3OThlMGVhZGU0MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Copper Bulb\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzg3YzM0OTZjMzViMTlmNWE1M2JlZWNlOGJmMDEwOWFiMWJkOTkwOTk2OTAyZTdjZTZiNTYyNTA4MDFkMDkwZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Copper Bulb (Lit)\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWMzMzMxNTkzZWE2OGQwMDFkMDViYTVhYTM5YzI2NjZlODQ2MTZiYTk5YWRjZTUzMmM0MTJmMzE4OGE2ZWU4ZSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Copper Bulb\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWEwZWIzOWIwZjhlYTI5ZmQ5ZWJhNmI2OWY0Y2E2Y2QwNTFmNzhiNWQ4N2VjODhmOWY0YmE1Zjk5Y2Y0NmNmNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Copper Bulb (Lit)\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjk1NTg1ZWIyNDkyYzgzNDNhZWY4NGM5ZGRmOTVjMTVjMDRkNGViYThlMTAzZmM0MTc0NmJkY2U3ZTAyNTI5OSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Copper Bulb\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWIwNGVlYzAwMjc5NWI5ZGI4NTE5MjY3MThjZjdkMzA1MmVkZjIyOGJlN2VhOGUzYTY4YjU3NTNhMTUxYjVhYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Copper Bulb (Lit)\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmU0NDZlZTMxYTk4MzFlOWUzNzU1YzY0NDQyMGM4N2NhMjFmOGUxMTM5YWMxODFjNGYyZGMxYzk4ZDQ1ZTY5NiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Copper Bulb\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDNhZGY4MTE0NjY2NjA2NDA3ZjBlZGRlMzhhNDkyYTU4N2VkZDEzMGZjMTBkNjY2YmEwNzJkMDNiZGM1YTU2NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_copper_bulb",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Copper Bulb (Lit)\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTE4ZmQ4ZjI1MGY0MzAxZTcxYjI1ZTY1ODZmY2IyZDg2ZWI0M2ZkNjY4NzZhZjgxNWQ5ZDBkODFkZmM5ZDJkYyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQwNDEyNTM0ZmQzMThhMjQ1MDlkNDgwYWJlNmMxMWYzYjA3ZWVlYjY1MmMzNjllODBkOTY1N2Q0NWM0ZjlmOCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBkN2ZjYjRlZGFkMTBkNDBjMTI2YTEyNDJlNDgxNzg4NzA5YmRjNGE3N2E3MGY5MWU0YzJjMmY3NTAzMjk0NCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjFhY2UxNjVlZTAwMTNlNWFkNmM1NmFlMzc5MjM2NGY0YjBiZWQzOTczODAwNjViZjg2NzM5MDZmY2JiZWFmNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_chiseled_copper",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Chiseled Copper\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzBlNDZkZmQyOTM0ZTkwNzdkYmZhYTdjYjI4YjkzZjZkMGEyNmNmZTYyM2Y3ODg2YzRlODkzMGNhYjYwOTExNyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Waxed Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFkYjhhZGQwZDBkOTNiNjJjZWM0ZTE2YmNmM2M5MmU5ZWZmODRhNjVlZTI1YzEzYTAwZjlhZmI0NWFkZTU3MyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_exposed_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Waxed Exposed Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzE0YzliYzU2Mzg4NjViZWMzMTY5MmZjMmZkMjY4ZWU3N2QzNzM3MDFiNDIwODdjZDQ5ZGQ3ZTJjYjBiNjE0MiJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_weathered_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Waxed Weathered Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg5ZTYyYWQxZWE3ZjM3YWYwOGZkOTAwNDNiMGU3MTY5NjA2YjlhZDI2YzhiOWU3ZWVlZWUzZTZkNzE3ZTA3ZCJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:waxed_oxidized_copper_grate",
+    "headCount": 8,
+    "name": "\"Mini Waxed Oxidized Copper Grate\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjFhNjVlZDRmYmNlY2RlZDZhZTNmMGQ5ZjQwZTYwYTczZWFjYmMxNzNhODY3NzA0Mzg3ZWFlMTdiZGVlNTdkMyJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_crimson_stem",
+    "headCount": 8,
+    "name": "\"Mini Stripped Crimson Stem\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTA1ZjgyOWVkZGEwOTE0MjE0NzU4NTUxZDk5ZGMzM2IzNmY4ZGYxZjFkMTFjNjgwNWRiMzEwYzRkYjU3MzJjNSJ9fX0="
+  },
+  {
+    "maxUses": 1,
+    "secondaryCost": "minecraft:stripped_warped_stem",
+    "headCount": 8,
+    "name": "\"Mini Stripped Warped Stem\"",
+    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjRkMDk3ZjQ2ODkxYjQwODFmMDAxMjhjNGViZDJmYzg2NGFkODlmM2E3MGY0ZDUyZmZmYjFjYTBhYzA0ZGVhNSJ9fX0="
   }
 ]

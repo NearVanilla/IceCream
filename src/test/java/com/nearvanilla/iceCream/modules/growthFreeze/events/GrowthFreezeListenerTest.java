@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.nearvanilla.iceCream.modules.growthFreeze.FreezableBlocksTest;
 import com.nearvanilla.iceCream.modules.growthFreeze.FrozenBlockStore;
@@ -11,13 +13,18 @@ import com.nearvanilla.iceCream.utils.ActionBarUtils;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.TreeType;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Directional;
+import org.bukkit.block.data.type.PitcherCrop;
+import org.bukkit.entity.Bee;
+import org.bukkit.entity.Fox;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -564,6 +571,104 @@ class GrowthFreezeListenerTest {
             EquipmentSlot.HAND));
 
     assertTrue(store.isFrozen(base));
+  }
+
+  private Bee bee() {
+    return world.spawn(new Location(world, 0.5, 12, 0.5), Bee.class);
+  }
+
+  private EntityChangeBlockEvent beeGrows(Block block, BlockData into) {
+    EntityChangeBlockEvent event = new EntityChangeBlockEvent(bee(), block, into);
+    listener.onEntityGrowBlock(event);
+    return event;
+  }
+
+  private BlockData aged(Material type, int age) {
+    Ageable data = (Ageable) type.createBlockData();
+    data.setAge(age);
+    return data;
+  }
+
+  @Test
+  void beeCannotGrowAFrozenCrop() {
+    for (Material type :
+        new Material[] {
+          Material.WHEAT,
+          Material.CARROTS,
+          Material.POTATOES,
+          Material.BEETROOTS,
+          Material.TORCHFLOWER_CROP,
+          Material.MELON_STEM,
+          Material.PUMPKIN_STEM,
+          Material.SWEET_BERRY_BUSH
+        }) {
+      Block crop = place(0, 10, 0, type);
+      store.setFrozen(crop, true);
+
+      EntityChangeBlockEvent event = beeGrows(crop, aged(type, 1));
+
+      assertTrue(event.isCancelled(), type + " should not grow");
+      assertTrue(store.isFrozen(crop), type + " should stay frozen");
+      store.setFrozen(crop, false);
+    }
+  }
+
+  @Test
+  void beeCannotTurnAFrozenTorchflowerCropIntoATorchflower() {
+    Block crop = withAge(place(0, 10, 0, Material.TORCHFLOWER_CROP), 1);
+    store.setFrozen(crop, true);
+
+    assertTrue(beeGrows(crop, Material.TORCHFLOWER.createBlockData()).isCancelled());
+  }
+
+  @Test
+  void beeCannotGrowEitherHalfOfAFrozenPitcherCrop() {
+    Block bottom = place(0, 10, 0, Material.PITCHER_CROP);
+    Block top = FreezableBlocksTest.pitcherTop(bottom);
+    store.setFrozen(bottom, true);
+    PitcherCrop grown = mock(PitcherCrop.class);
+    when(grown.getMaterial()).thenReturn(Material.PITCHER_CROP);
+    when(grown.getAge()).thenReturn(3);
+    // The event hands out a clone of the new data.
+    when(grown.clone()).thenReturn(grown);
+
+    assertTrue(beeGrows(top, grown).isCancelled());
+  }
+
+  @Test
+  void beeStillGrowsCropsThatAreNotFrozen() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+
+    assertFalse(beeGrows(wheat, aged(Material.WHEAT, 1)).isCancelled());
+  }
+
+  @Test
+  void aMobEatingBerriesFromAFrozenBushIsNotStopped() {
+    Block bush = withAge(place(0, 10, 0, Material.SWEET_BERRY_BUSH), 3);
+    store.setFrozen(bush, true);
+    EntityChangeBlockEvent event =
+        new EntityChangeBlockEvent(
+            world.spawn(new Location(world, 0.5, 11, 0.5), Fox.class),
+            bush,
+            aged(Material.SWEET_BERRY_BUSH, 1));
+
+    listener.onEntityGrowBlock(event);
+
+    assertFalse(event.isCancelled());
+  }
+
+  @Test
+  void aMobReplacingAFrozenCropIsNotStopped() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+    store.setFrozen(wheat, true);
+    EntityChangeBlockEvent event =
+        new EntityChangeBlockEvent(player, wheat, Material.AIR.createBlockData());
+
+    listener.onEntityGrowBlock(event);
+    listener.onEntityChangeBlock(event);
+
+    assertFalse(event.isCancelled());
+    assertFalse(store.isFrozen(wheat));
   }
 
   @Test

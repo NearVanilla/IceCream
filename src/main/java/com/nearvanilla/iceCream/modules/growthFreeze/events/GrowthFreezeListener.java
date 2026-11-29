@@ -53,6 +53,7 @@ import org.bukkit.inventory.ItemStack;
  *   <li>bamboo grows taller through {@link BlockSpreadEvent}, from its top block
  *   <li>saplings become trees through {@link StructureGrowEvent}
  *   <li>frogspawn and sniffer eggs hatch through {@link BlockFadeEvent}
+ *   <li>bees grow the crops they fly over through {@link EntityChangeBlockEvent}
  * </ul>
  *
  * <p>Bone meal on a frozen plant is refused before it is used up: a player's click through {@link
@@ -448,6 +449,25 @@ public class GrowthFreezeListener implements Listener {
     Block block = event.getBlock();
     if (block.getType() != event.getTo()) {
       store.setFrozen(block, false);
+    }
+  }
+
+  /**
+   * Stops a mob growing a frozen plant, such as a bee carrying nectar over crops.
+   *
+   * <p>Bees grow crops, melon and pumpkin stems and sweet berry bushes through this event rather
+   * than the growth events, and can open a torchflower crop into a torchflower. Cancelling it costs
+   * the bee nothing, since it only counts a crop it actually grew towards its pollination. Other
+   * changes, such as a fox eating berries or a mob trampling a crop, are left alone. This runs
+   * before {@link #onEntityChangeBlock}, which skips cancelled changes, so the marker stays.
+   *
+   * @param event the pending change to inspect
+   */
+  @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+  public void onEntityGrowBlock(EntityChangeBlockEvent event) {
+    Block block = event.getBlock();
+    if (isFrozen(block) && FreezableBlocks.isGrowth(block, event.getBlockData())) {
+      event.setCancelled(true);
     }
   }
 

@@ -9,6 +9,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.Bisected;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Hangable;
 
 /**
@@ -128,6 +129,28 @@ public final class FreezableBlocks {
       }
     }
     return List.of();
+  }
+
+  /**
+   * Checks whether changing a block into new data would grow the plant: the same plant at a later
+   * stage, or a torchflower crop opening into a torchflower.
+   *
+   * <p>Other changes, such as a plant losing its berries, being eaten or being replaced, are not
+   * growth.
+   *
+   * @param block the plant as it is now
+   * @param into the data it would change into
+   * @return true when the change grows the plant
+   */
+  public static boolean isGrowth(Block block, BlockData into) {
+    Material type = block.getType();
+    if (type == Material.TORCHFLOWER_CROP && into.getMaterial() == Material.TORCHFLOWER) {
+      return true;
+    }
+    return into.getMaterial() == type
+        && block.getBlockData() instanceof Ageable now
+        && into instanceof Ageable next
+        && next.getAge() > now.getAge();
   }
 
   /**

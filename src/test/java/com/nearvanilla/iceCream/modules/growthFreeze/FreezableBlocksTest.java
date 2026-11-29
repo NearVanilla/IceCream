@@ -12,6 +12,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.Bisected;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.MangrovePropagule;
 import org.bukkit.block.data.type.PitcherCrop;
 import org.junit.jupiter.api.AfterEach;
@@ -205,6 +206,36 @@ public class FreezableBlocksTest {
     square(0, 0, Material.OAK_SAPLING);
 
     assertTrue(FreezableBlocks.treeSquare(world.getBlockAt(0, 10, 0)).isEmpty());
+  }
+
+  private BlockData agedData(Material type, int age) {
+    Ageable data = (Ageable) type.createBlockData();
+    data.setAge(age);
+    return data;
+  }
+
+  @Test
+  void aLaterStageOfTheSamePlantIsGrowth() {
+    Block wheat = aged(place(0, 10, 0, Material.WHEAT), 2);
+
+    assertTrue(FreezableBlocks.isGrowth(wheat, agedData(Material.WHEAT, 3)));
+  }
+
+  @Test
+  void aTorchflowerCropOpeningIntoATorchflowerIsGrowth() {
+    Block crop = aged(place(0, 10, 0, Material.TORCHFLOWER_CROP), 1);
+
+    assertTrue(FreezableBlocks.isGrowth(crop, Material.TORCHFLOWER.createBlockData()));
+  }
+
+  @Test
+  void anEarlierStageOrADifferentBlockIsNotGrowth() {
+    Block bush = aged(place(0, 10, 0, Material.SWEET_BERRY_BUSH), 3);
+    Block wheat = place(1, 10, 0, Material.WHEAT);
+
+    assertFalse(FreezableBlocks.isGrowth(bush, agedData(Material.SWEET_BERRY_BUSH, 1)));
+    assertFalse(FreezableBlocks.isGrowth(wheat, Material.AIR.createBlockData()));
+    assertFalse(FreezableBlocks.isGrowth(wheat, agedData(Material.CARROTS, 1)));
   }
 
   @Test

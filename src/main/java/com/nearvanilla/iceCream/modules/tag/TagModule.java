@@ -9,7 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 
 /**
- * A game of tag: whoever is "it" hits another player to pass it on, and is shown by a red name.
+ * A game of tag: whoever is "it" hits another player with the "Tag!" name tag to pass it on.
  * Everyone plays by default and can opt out with {@code /tag optout}. Replaces PaperTweaks' Tag
  * module.
  *
@@ -59,7 +59,7 @@ public class TagModule implements Module {
           new TagGame(
               TagConfig.load(),
               new TagStore(namespace),
-              new LeftoverTagItems(namespace),
+              new TagItem(namespace),
               Bukkit.getScoreboardManager().getMainScoreboard(),
               Bukkit.getServer(),
               System::currentTimeMillis);

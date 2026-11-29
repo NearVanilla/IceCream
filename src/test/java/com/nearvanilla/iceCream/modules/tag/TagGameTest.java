@@ -9,11 +9,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicLong;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -30,7 +32,7 @@ class TagGameTest {
   private static final long COOLDOWN_MS = 10_000;
 
   private final TagStore store = new TagStore("icecream");
-  private final LeftoverTagItems leftovers = new LeftoverTagItems("icecream");
+  private final TagItem item = new TagItem("icecream");
   private final AtomicLong now = new AtomicLong(1_000_000);
   private ServerMock server;
   private Scoreboard scoreboard;
@@ -55,7 +57,7 @@ class TagGameTest {
 
   private TagGame game(boolean showMessages, long cooldownMs) {
     return new TagGame(
-        new TagConfig(showMessages, cooldownMs), store, leftovers, scoreboard, everyone, now::get);
+        new TagConfig(showMessages, cooldownMs, true), store, item, scoreboard, everyone, now::get);
   }
 
   private TagGame game() {
@@ -70,9 +72,14 @@ class TagGameTest {
     return scoreboard.getObjective(TagGame.OBJECTIVE_NAME);
   }
 
+  private boolean hasTagItem(PlayerMock player) {
+    return Arrays.stream(player.getInventory().getContents()).anyMatch(item::isTagItem);
+  }
+
   private void assertIt(PlayerMock player) {
     assertTrue(store.isIt(player));
     assertTrue(team().hasEntry(player.getName()));
+    assertTrue(hasTagItem(player));
     assertEquals(NamedTextColor.RED, player.displayName().color());
     assertEquals(NamedTextColor.RED, player.playerListName().color());
   }
@@ -80,6 +87,7 @@ class TagGameTest {
   private void assertNotIt(PlayerMock player) {
     assertFalse(store.isIt(player));
     assertFalse(team().hasEntry(player.getName()));
+    assertFalse(hasTagItem(player));
     assertFalse(isRed(player.displayName()));
     assertFalse(isRed(player.playerListName()));
   }
@@ -117,17 +125,6 @@ class TagGameTest {
     assertEquals(1, counter().getScore("Steve").getScore());
     assertEquals(now.get() + COOLDOWN_MS, store.cooldownUntil(steve));
     verify(everyone).sendMessage(TagMessages.tagged("Alex", "Steve"));
-  }
-
-  @Test
-  void beingItGivesNoItem() {
-    TagGame game = game();
-
-    game.give(alex, alex);
-    game.tag(alex, steve);
-
-    assertTrue(alex.getInventory().isEmpty());
-    assertTrue(steve.getInventory().isEmpty());
   }
 
   @Test
@@ -384,29 +381,13 @@ class TagGameTest {
     steve
         .getPersistentDataContainer()
         .set(new NamespacedKey("vanillatweaks", "tag"), PersistentDataType.BOOLEAN, true);
-    steve.getInventory().addItem(LeftoverTagItemsTest.paperTweaksTagItem());
+    steve.getInventory().addItem(legacyTagItem());
 
     game.restore(steve);
 
     assertIt(steve);
     assertEquals(Long.MIN_VALUE, store.cooldownUntil(steve));
     assertFalse(steve.getPersistentDataContainer().has(new NamespacedKey("vanillatweaks", "tag")));
-    assertTrue(steve.getInventory().isEmpty());
-  }
-
-  @Test
-  void restoreRemovesLeftoverTagItemsWhetherOrNotThePlayerIsIt() {
-    TagGame game = game();
-    game.give(alex, alex);
-    alex.getInventory().setItem(0, LeftoverTagItemsTest.iceCreamTagItem());
-    steve.getInventory().setItem(4, LeftoverTagItemsTest.paperTweaksTagItem());
-
-    game.restore(alex);
-    game.restore(steve);
-
-    assertIt(alex);
-    assertTrue(alex.getInventory().isEmpty());
-    assertTrue(steve.getInventory().isEmpty());
   }
 
   @Test
@@ -438,6 +419,16 @@ class TagGameTest {
     assertEquals("0:00:01", TagGame.formatTimeLeft(1));
     assertEquals("0:01:05", TagGame.formatTimeLeft(65_000));
     assertEquals("24:00:00", TagGame.formatTimeLeft(86_400_000));
+  }
+
+  private static ItemStack legacyTagItem() {
+    ItemStack legacy = new ItemStack(org.bukkit.Material.NAME_TAG);
+    legacy.editMeta(
+        meta ->
+            meta.displayName(
+                Component.text("Tag!", NamedTextColor.YELLOW)
+                    .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false)));
+    return legacy;
   }
 
   private static Component lastMessage(PlayerMock player) {

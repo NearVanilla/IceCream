@@ -8,11 +8,12 @@ import com.nearvanilla.iceCream.IceCream;
  * @param showMessages whether everyone is told when someone becomes "it" or stops playing while
  *     "it"
  * @param cooldownMs milliseconds a new "it" has to wait before they can tag someone
+ * @param preventTagDestruction whether the tag item is kept from being dropped or used on mobs
  * @author 105hua
  * @version 1.0
  * @since 2026-11-24
  */
-public record TagConfig(boolean showMessages, long cooldownMs) {
+public record TagConfig(boolean showMessages, long cooldownMs, boolean preventTagDestruction) {
   private static final String CONFIG = "modules.tag.";
   private static final long MAX_COOLDOWN_SECONDS = 86_400;
 
@@ -24,7 +25,9 @@ public record TagConfig(boolean showMessages, long cooldownMs) {
    */
   public static TagConfig load() {
     return new TagConfig(
-        IceCream.config.getBoolean(CONFIG + "show-messages", true), readCooldownSeconds() * 1_000);
+        IceCream.config.getBoolean(CONFIG + "show-messages", true),
+        readCooldownSeconds() * 1_000,
+        IceCream.config.getBoolean(CONFIG + "prevent-tag-destruction", true));
   }
 
   private static long readCooldownSeconds() {

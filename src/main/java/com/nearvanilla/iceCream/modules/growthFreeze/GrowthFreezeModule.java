@@ -48,7 +48,11 @@ public class GrowthFreezeModule implements Module {
             miniMessage.deserialize(
                 IceCream.config.getString(
                     "modules.growthfreeze.messages.resumed",
-                    "<gray>Growth <green>resumed</green></gray>")));
+                    "<gray>Growth <green>resumed</green></gray>")),
+            miniMessage.deserialize(
+                IceCream.config.getString(
+                    "modules.growthfreeze.messages.bone-meal-blocked",
+                    "<gray>This plant's growth is <aqua>frozen</aqua></gray>")));
     IceCream.instance.getServer().getPluginManager().registerEvents(listener, IceCream.instance);
   }
 

@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.Bisected;
 import org.bukkit.block.data.Hangable;
 
@@ -61,6 +62,33 @@ public final class FreezableBlocks {
       return false;
     }
     return !(block.getBlockData() instanceof Hangable hangable && hangable.isHanging());
+  }
+
+  /**
+   * Checks whether vanilla would spend bone meal on a freezable block if it were not frozen.
+   *
+   * <p>Nether wart, frogspawn and sniffer eggs never take bone meal, and a plant at its last stage
+   * turns it down, so bone meal on those is left to vanilla. A torchflower crop's last stage still
+   * grows, into a torchflower, so it always takes bone meal. Saplings and bamboo always count, even
+   * though vanilla turns bone meal down when a stalk has no room left to grow.
+   *
+   * @param block a freezable block
+   * @return true when using bone meal on the block would use it up
+   */
+  public static boolean takesBoneMeal(Block block) {
+    Material type = block.getType();
+    if (type == Material.NETHER_WART
+        || type == Material.FROGSPAWN
+        || type == Material.SNIFFER_EGG) {
+      return false;
+    }
+    if (type == Material.TORCHFLOWER_CROP || isBamboo(type)) {
+      return true;
+    }
+    if (block.getBlockData() instanceof Ageable ageable) {
+      return ageable.getAge() < ageable.getMaximumAge();
+    }
+    return true;
   }
 
   /**

@@ -2,10 +2,12 @@ package com.nearvanilla.iceCream.modules.growthFreeze.events;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.nearvanilla.iceCream.modules.growthFreeze.FreezableBlocksTest;
 import com.nearvanilla.iceCream.modules.growthFreeze.FrozenBlockStore;
+import com.nearvanilla.iceCream.utils.ActionBarUtils;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
@@ -14,9 +16,12 @@ import org.bukkit.TreeType;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.Directional;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDispenseEvent;
 import org.bukkit.event.block.BlockFadeEvent;
 import org.bukkit.event.block.BlockFertilizeEvent;
 import org.bukkit.event.block.BlockGrowEvent;
@@ -27,6 +32,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,10 +44,12 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 class GrowthFreezeListenerTest {
   private final FrozenBlockStore store = new FrozenBlockStore("icecream");
   private final GrowthFreezeListener listener =
-      new GrowthFreezeListener(store, Component.text("frozen"), Component.text("resumed"));
+      new GrowthFreezeListener(
+          store, Component.text("frozen"), Component.text("resumed"), Component.text("blocked"));
   private ServerMock server;
   private WorldMock world;
   private PlayerMock player;
+  private long now;
 
   @BeforeEach
   void setUp() {
@@ -50,10 +58,13 @@ class GrowthFreezeListenerTest {
     server.addWorld(world);
     player = server.addPlayer();
     player.setGameMode(GameMode.SURVIVAL);
+    now = 0;
+    ActionBarUtils.useClock(() -> now);
   }
 
   @AfterEach
   void tearDown() {
+    ActionBarUtils.resetClock();
     MockBukkit.unmock();
   }
 
@@ -67,6 +78,27 @@ class GrowthFreezeListenerTest {
     ItemStack dandelions = ItemStack.of(Material.GOLDEN_DANDELION, amount);
     player.getInventory().setItemInMainHand(dandelions);
     return player.getInventory().getItemInMainHand();
+  }
+
+  private ItemStack holdBoneMeal(int amount) {
+    player.getInventory().setItemInMainHand(ItemStack.of(Material.BONE_MEAL, amount));
+    return player.getInventory().getItemInMainHand();
+  }
+
+  private Block withAge(Block block, int age) {
+    Ageable data = (Ageable) block.getBlockData();
+    data.setAge(age);
+    block.setBlockData(data);
+    return block;
+  }
+
+  private BlockDispenseEvent dispense(Block from, BlockFace facing, Material item) {
+    Directional data = (Directional) from.getBlockData();
+    data.setFacing(facing);
+    from.setBlockData(data);
+    BlockDispenseEvent event = new BlockDispenseEvent(from, ItemStack.of(item), new Vector());
+    listener.onBlockDispense(event);
+    return event;
   }
 
   private PlayerInteractEvent click(Block block, ItemStack item, EquipmentSlot hand) {
@@ -126,6 +158,19 @@ class GrowthFreezeListenerTest {
 
     assertTrue(store.isFrozen(wheat));
     assertEquals(3, dandelions.getAmount());
+  }
+
+  @Test
+  void toggleMessagesHoldTheActionBarLikeOtherModules() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+    holdDandelions(2);
+
+    click(wheat);
+    assertTrue(ActionBarUtils.sentWithin(player, 3000));
+
+    ActionBarUtils.release(player);
+    click(wheat);
+    assertTrue(ActionBarUtils.sentWithin(player, 3000));
   }
 
   @Test
@@ -256,6 +301,129 @@ class GrowthFreezeListenerTest {
     listener.onBlockFertilize(event);
 
     assertTrue(event.isCancelled());
+  }
+
+  @Test
+  void boneMealOnAFrozenCropIsRefusedBeforeItIsUsed() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+    store.setFrozen(wheat, true);
+    ItemStack boneMeal = holdBoneMeal(5);
+
+    PlayerInteractEvent event = click(wheat);
+
+    assertEquals(Event.Result.DENY, event.useItemInHand());
+    assertEquals(Event.Result.DENY, event.useInteractedBlock());
+    assertEquals(5, boneMeal.getAmount());
+    assertEquals(Component.text("blocked"), player.nextActionBar());
+    assertTrue(ActionBarUtils.sentWithin(player, 3000));
+  }
+
+  @Test
+  void boneMealOnAFrozenSaplingIsRefused() {
+    Block sapling = place(0, 10, 0, Material.OAK_SAPLING);
+    store.setFrozen(sapling, true);
+    holdBoneMeal(1);
+
+    assertEquals(Event.Result.DENY, click(sapling).useItemInHand());
+  }
+
+  @Test
+  void boneMealOnEitherHalfOfAFrozenPitcherCropIsRefused() {
+    Block bottom = place(0, 10, 0, Material.PITCHER_CROP);
+    Block top = FreezableBlocksTest.pitcherTop(bottom);
+    store.setFrozen(bottom, true);
+    holdBoneMeal(2);
+
+    assertEquals(Event.Result.DENY, click(top).useItemInHand());
+    assertEquals(Event.Result.DENY, click(bottom).useItemInHand());
+  }
+
+  @Test
+  void boneMealOnAnyBlockOfAFrozenBambooStalkIsRefused() {
+    Block base = place(0, 10, 0, Material.BAMBOO);
+    Block middle = place(0, 11, 0, Material.BAMBOO);
+    Block top = place(0, 12, 0, Material.BAMBOO);
+    store.setFrozen(base, true);
+    holdBoneMeal(3);
+
+    assertEquals(Event.Result.DENY, click(base).useItemInHand());
+    assertEquals(Event.Result.DENY, click(middle).useItemInHand());
+    assertEquals(Event.Result.DENY, click(top).useItemInHand());
+  }
+
+  @Test
+  void boneMealFromTheOffHandIsRefusedToo() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+    store.setFrozen(wheat, true);
+    player.getInventory().setItemInOffHand(ItemStack.of(Material.BONE_MEAL));
+
+    PlayerInteractEvent event =
+        click(wheat, player.getInventory().getItemInOffHand(), EquipmentSlot.OFF_HAND);
+
+    assertEquals(Event.Result.DENY, event.useItemInHand());
+  }
+
+  @Test
+  void boneMealStillWorksOnPlantsThatAreNotFrozen() {
+    Block wheat = place(0, 10, 0, Material.WHEAT);
+    holdBoneMeal(1);
+
+    PlayerInteractEvent event = click(wheat);
+
+    assertEquals(Event.Result.DEFAULT, event.useItemInHand());
+    assertEquals(Event.Result.ALLOW, event.useInteractedBlock());
+    assertNull(player.nextActionBar());
+  }
+
+  @Test
+  void boneMealIsLeftAloneOnFrozenPlantsItCouldNotGrow() {
+    Block ripeWheat = withAge(place(0, 10, 0, Material.WHEAT), 7);
+    Block netherWart = place(1, 10, 0, Material.NETHER_WART);
+    store.setFrozen(ripeWheat, true);
+    store.setFrozen(netherWart, true);
+    holdBoneMeal(2);
+
+    assertEquals(Event.Result.DEFAULT, click(ripeWheat).useItemInHand());
+    assertEquals(Event.Result.DEFAULT, click(netherWart).useItemInHand());
+    assertNull(player.nextActionBar());
+  }
+
+  @Test
+  void dispenserKeepsItsBoneMealWhenAimedAtAFrozenPlant() {
+    Block dispenser = place(0, 10, 0, Material.DISPENSER);
+    Block wheat = place(1, 10, 0, Material.WHEAT);
+    store.setFrozen(wheat, true);
+
+    assertTrue(dispense(dispenser, BlockFace.EAST, Material.BONE_MEAL).isCancelled());
+  }
+
+  @Test
+  void dispenserKeepsItsBoneMealWhenAimedAtAnyBlockOfAFrozenBambooStalk() {
+    Block dispenser = place(1, 11, 0, Material.DISPENSER);
+    Block base = place(0, 10, 0, Material.BAMBOO);
+    place(0, 11, 0, Material.BAMBOO);
+    store.setFrozen(base, true);
+
+    assertTrue(dispense(dispenser, BlockFace.WEST, Material.BONE_MEAL).isCancelled());
+  }
+
+  @Test
+  void dispenserStillBoneMealsPlantsThatAreNotFrozen() {
+    Block dispenser = place(0, 10, 0, Material.DISPENSER);
+    place(1, 10, 0, Material.WHEAT);
+
+    assertFalse(dispense(dispenser, BlockFace.EAST, Material.BONE_MEAL).isCancelled());
+  }
+
+  @Test
+  void droppersAndOtherDispensedItemsAreLeftAlone() {
+    Block dropper = place(0, 10, 0, Material.DROPPER);
+    Block dispenser = place(2, 10, 0, Material.DISPENSER);
+    Block wheat = place(1, 10, 0, Material.WHEAT);
+    store.setFrozen(wheat, true);
+
+    assertFalse(dispense(dropper, BlockFace.EAST, Material.BONE_MEAL).isCancelled());
+    assertFalse(dispense(dispenser, BlockFace.WEST, Material.WHEAT_SEEDS).isCancelled());
   }
 
   @Test

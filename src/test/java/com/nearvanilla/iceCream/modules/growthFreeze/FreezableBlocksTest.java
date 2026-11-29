@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.Bisected;
 import org.bukkit.block.data.type.MangrovePropagule;
 import org.bukkit.block.data.type.PitcherCrop;
@@ -84,11 +85,14 @@ public class FreezableBlocksTest {
   }
 
   /**
-   * Stands in for the top half of a pitcher crop, since MockBukkit has no pitcher crop block data.
+   * Stands in for the top half of a still growing pitcher crop, since MockBukkit has no pitcher
+   * crop block data.
    */
   public static Block pitcherTop(Block bottom) {
     PitcherCrop data = mock(PitcherCrop.class);
     when(data.getHalf()).thenReturn(Bisected.Half.TOP);
+    when(data.getAge()).thenReturn(2);
+    when(data.getMaximumAge()).thenReturn(4);
     Block top = mock(Block.class);
     when(top.getType()).thenReturn(Material.PITCHER_CROP);
     when(top.getBlockData()).thenReturn(data);
@@ -119,6 +123,54 @@ public class FreezableBlocksTest {
 
     assertEquals(base, FreezableBlocks.anchor(top));
     assertEquals(base, FreezableBlocks.anchor(base));
+  }
+
+  private Block aged(Block block, int age) {
+    Ageable data = (Ageable) block.getBlockData();
+    data.setAge(age);
+    block.setBlockData(data);
+    return block;
+  }
+
+  @Test
+  void growingPlantsSaplingsAndBambooTakeBoneMeal() {
+    for (Material type :
+        new Material[] {
+          Material.WHEAT,
+          Material.SWEET_BERRY_BUSH,
+          Material.MELON_STEM,
+          Material.COCOA,
+          Material.OAK_SAPLING,
+          Material.BAMBOO_SAPLING,
+          Material.BAMBOO
+        }) {
+      assertTrue(
+          FreezableBlocks.takesBoneMeal(place(0, 10, 0, type)), type + " should take bone meal");
+    }
+    assertTrue(FreezableBlocks.takesBoneMeal(pitcherTop(place(0, 10, 0, Material.PITCHER_CROP))));
+  }
+
+  @Test
+  void fullyGrownPlantsDoNotTakeBoneMeal() {
+    assertFalse(FreezableBlocks.takesBoneMeal(aged(place(0, 10, 0, Material.WHEAT), 7)));
+    assertFalse(FreezableBlocks.takesBoneMeal(aged(place(0, 10, 0, Material.MELON_STEM), 7)));
+    assertFalse(FreezableBlocks.takesBoneMeal(aged(place(0, 10, 0, Material.COCOA), 2)));
+  }
+
+  @Test
+  void torchflowerCropTakesBoneMealAtItsLastStage() {
+    // Its last stage still grows, into a torchflower, so vanilla accepts bone meal there.
+    Block crop = place(0, 10, 0, Material.TORCHFLOWER_CROP);
+    Ageable data = (Ageable) crop.getBlockData();
+
+    assertTrue(FreezableBlocks.takesBoneMeal(aged(crop, data.getMaximumAge())));
+  }
+
+  @Test
+  void netherWartAndEggsNeverTakeBoneMeal() {
+    assertFalse(FreezableBlocks.takesBoneMeal(place(0, 10, 0, Material.NETHER_WART)));
+    assertFalse(FreezableBlocks.takesBoneMeal(place(0, 10, 0, Material.FROGSPAWN)));
+    assertFalse(FreezableBlocks.takesBoneMeal(place(0, 10, 0, Material.SNIFFER_EGG)));
   }
 
   @Test

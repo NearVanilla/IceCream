@@ -2,6 +2,7 @@ package com.nearvanilla.iceCream.modules.growthFreeze.events;
 
 import com.nearvanilla.iceCream.modules.growthFreeze.FreezableBlocks;
 import com.nearvanilla.iceCream.modules.growthFreeze.FrozenBlockStore;
+import com.nearvanilla.iceCream.utils.ActionBarUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
@@ -14,6 +15,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Directional;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -21,6 +23,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDispenseEvent;
 import org.bukkit.event.block.BlockFadeEvent;
 import org.bukkit.event.block.BlockFertilizeEvent;
 import org.bukkit.event.block.BlockGrowEvent;
@@ -38,7 +41,8 @@ import org.bukkit.inventory.ItemStack;
  * stage with a golden dandelion, and unfreeze it by using another.
  *
  * <p>This mirrors the vanilla golden dandelion on baby animals: each use consumes one dandelion
- * outside creative mode and plays the same sounds.
+ * outside creative mode and plays the same sounds. The frozen and resumed messages go through
+ * {@link ActionBarUtils}, so features that keep the action bar filled step aside for them.
  *
  * <p>Each kind of growth reaches the server through a different event, and a frozen plant is
  * stopped on all of them:
@@ -49,8 +53,12 @@ import org.bukkit.inventory.ItemStack;
  *   <li>bamboo grows taller through {@link BlockSpreadEvent}, from its top block
  *   <li>saplings become trees through {@link StructureGrowEvent}
  *   <li>frogspawn and sniffer eggs hatch through {@link BlockFadeEvent}
- *   <li>bone meal is refused through {@link BlockFertilizeEvent}, so it is not wasted
  * </ul>
+ *
+ * <p>Bone meal on a frozen plant is refused before it is used up: a player's click through {@link
+ * PlayerInteractEvent}, with a short action bar message, and a dispenser's through {@link
+ * BlockDispenseEvent}. {@link BlockFertilizeEvent} and the growth events above stay as a backstop
+ * for bone meal that arrives some other way.
  *
  * @author 105hua
  * @version 1.0
@@ -73,6 +81,7 @@ public class GrowthFreezeListener implements Listener {
   private final FrozenBlockStore store;
   private final Component frozenMessage;
   private final Component resumedMessage;
+  private final Component boneMealBlockedMessage;
 
   /**
    * Creates the listener.
@@ -80,20 +89,22 @@ public class GrowthFreezeListener implements Listener {
    * @param store where frozen markers are kept
    * @param frozenMessage the action bar message shown when a block is frozen
    * @param resumedMessage the action bar message shown when a block is unfrozen
+   * @param boneMealBlockedMessage the action bar message shown when bone meal is refused on a
+   *     frozen block
    */
   public GrowthFreezeListener(
-      FrozenBlockStore store, Component frozenMessage, Component resumedMessage) {
+      FrozenBlockStore store,
+      Component frozenMessage,
+      Component resumedMessage,
+      Component boneMealBlockedMessage) {
     this.store = store;
     this.frozenMessage = frozenMessage;
     this.resumedMessage = resumedMessage;
+    this.boneMealBlockedMessage = boneMealBlockedMessage;
   }
 
   /**
-   * Toggles the frozen marker when a player right clicks a freezable block with a golden dandelion.
-   *
-   * <p>Both the item and the block interaction are denied, so the click neither places the
-   * dandelion nor harvests a berry bush. When both hands hold a dandelion the main hand takes
-   * precedence, so a single click toggles the marker exactly once.
+   * Handles a player right clicking a freezable block with a golden dandelion or bone meal.
    *
    * @param event the player interaction to inspect
    */
@@ -103,13 +114,53 @@ public class GrowthFreezeListener implements Listener {
       return;
     }
     Block clicked = event.getClickedBlock();
-    ItemStack dandelion = event.getItem();
-    if (clicked == null || dandelion == null || dandelion.getType() != Material.GOLDEN_DANDELION) {
+    ItemStack item = event.getItem();
+    if (clicked == null || item == null || !FreezableBlocks.isFreezable(clicked)) {
       return;
     }
-    if (!FreezableBlocks.isFreezable(clicked)) {
+    if (item.getType() == Material.GOLDEN_DANDELION) {
+      toggle(event, clicked, item);
+    } else if (item.getType() == Material.BONE_MEAL) {
+      refuseBoneMeal(event, clicked);
+    }
+  }
+
+  /**
+   * Refuses bone meal on a frozen plant before vanilla uses it up.
+   *
+   * <p>Paper grows crops, stems, cocoa, pitcher crops and bamboo through their growth events in the
+   * middle of the bone meal use, and cancelling those still uses the bone meal up, as does a
+   * sapling's failed growth roll. Denying the click itself keeps the bone meal in hand. The block
+   * interaction is denied too, which makes the server resend the held stack, so the client does not
+   * keep showing the bone meal it guessed was used.
+   *
+   * <p>Bone meal the plant would turn down anyway, such as on a fully grown crop, is left to
+   * vanilla.
+   *
+   * @param event the player interaction holding bone meal
+   * @param clicked the freezable block that was clicked
+   */
+  private void refuseBoneMeal(PlayerInteractEvent event, Block clicked) {
+    if (!isFrozen(clicked) || !FreezableBlocks.takesBoneMeal(clicked)) {
       return;
     }
+    event.setUseItemInHand(Event.Result.DENY);
+    event.setUseInteractedBlock(Event.Result.DENY);
+    ActionBarUtils.send(event.getPlayer(), boneMealBlockedMessage);
+  }
+
+  /**
+   * Toggles the frozen marker when a player right clicks a freezable block with a golden dandelion.
+   *
+   * <p>Both the item and the block interaction are denied, so the click neither places the
+   * dandelion nor harvests a berry bush. When both hands hold a dandelion the main hand takes
+   * precedence, so a single click toggles the marker exactly once.
+   *
+   * @param event the player interaction holding the dandelion
+   * @param clicked the freezable block that was clicked
+   * @param dandelion the golden dandelion used
+   */
+  private void toggle(PlayerInteractEvent event, Block clicked, ItemStack dandelion) {
     Player player = event.getPlayer();
     if (event.getHand() == EquipmentSlot.OFF_HAND
         && player.getInventory().getItemInMainHand().getType() == Material.GOLDEN_DANDELION) {
@@ -134,7 +185,7 @@ public class GrowthFreezeListener implements Listener {
     }
 
     showState(clicked, frozen);
-    player.sendActionBar(frozen ? frozenMessage : resumedMessage);
+    ActionBarUtils.send(player, frozen ? frozenMessage : resumedMessage);
     clicked
         .getWorld()
         .playSound(
@@ -265,13 +316,37 @@ public class GrowthFreezeListener implements Listener {
   }
 
   /**
-   * Refuses bone meal on a frozen plant, so it is not used up for nothing.
+   * Stops bone meal growing a frozen plant when it gets past the click and dispenser checks, such
+   * as bone meal applied by another plugin.
    *
    * @param event the pending bone meal use to inspect
    */
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onBlockFertilize(BlockFertilizeEvent event) {
     if (isFrozen(event.getBlock())) {
+      event.setCancelled(true);
+    }
+  }
+
+  /**
+   * Keeps a dispenser's bone meal when it is aimed at a frozen plant.
+   *
+   * <p>A dispenser's bone meal is used up even when the growth it causes is cancelled, just like a
+   * player's. Cancelling the dispense keeps it in the dispenser. Droppers only throw items out, so
+   * they are left alone.
+   *
+   * @param event the pending dispense to inspect
+   */
+  @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+  public void onBlockDispense(BlockDispenseEvent event) {
+    Block dispenser = event.getBlock();
+    if (event.getItem().getType() != Material.BONE_MEAL
+        || dispenser.getType() != Material.DISPENSER
+        || !(dispenser.getBlockData() instanceof Directional directional)) {
+      return;
+    }
+    Block target = dispenser.getRelative(directional.getFacing());
+    if (isFrozen(target) && FreezableBlocks.takesBoneMeal(target)) {
       event.setCancelled(true);
     }
   }

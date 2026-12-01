@@ -165,7 +165,13 @@ public final class PoseManager {
 
     LayBody body = null;
     if (kind == Kind.LAY) {
-      body = LayBody.spawn(store, skin, player, surface);
+      try {
+        body = LayBody.spawn(store, skin, player, surface);
+      } catch (RuntimeException exception) {
+        seat.removePassenger(player);
+        seat.remove();
+        throw exception;
+      }
     }
     Block block = surface.block();
     seated.put(

@@ -228,6 +228,19 @@ modules:
     # Keep the tag item in its holder's inventory: it cannot be dropped, moved into any other
     # inventory, used on mobs or lost on death.
     prevent-tag-destruction: true
+  sit:
+    enabled: true
+    # Let players sit on the blocks below by right-clicking them with an empty hand. /sit, /lay and
+    # /crawl work either way.
+    click-to-sit: true
+    # Blocks players can sit on by clicking. Start an entry with # for a block tag. Stairs and slabs
+    # only count when they are the bottom half.
+    sittable-blocks:
+      - '#minecraft:stairs'
+      - '#minecraft:slabs'
+      - '#minecraft:wool_carpets'
+      - 'minecraft:moss_carpet'
+      - 'minecraft:snow'
   playerstatus:
     enabled: true
   playerseen:

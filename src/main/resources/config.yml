@@ -48,6 +48,18 @@ modules:
     enabled: true
   hat:
     enabled: true
+  howmany:
+    enabled: true
+    # Blocks to search around the player when no distance is given (more than 0, at most
+    # max-distance).
+    default-distance: 20
+    # The largest distance in blocks that can be given (more than 0).
+    max-distance: 128
+    messages:
+      # Placeholders: <entity> (the entity's name), <distance> and <count>.
+      result: '<gray><white><entity></white> within <white><distance></white> blocks of you: <white><count></white></gray>'
+      # Sent when the distance given is over max-distance. Placeholder: <max>.
+      too-far: '<red>The distance can be at most <max> blocks.</red>'
   lightning:
     enabled: true
     chance: 0.5

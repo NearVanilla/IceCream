@@ -12,6 +12,7 @@ import com.nearvanilla.iceCream.modules.firstJoinMessage.FirstJoinMessageModule;
 import com.nearvanilla.iceCream.modules.flight.FlightModule;
 import com.nearvanilla.iceCream.modules.growthFreeze.GrowthFreezeModule;
 import com.nearvanilla.iceCream.modules.hat.HatModule;
+import com.nearvanilla.iceCream.modules.howMany.HowManyModule;
 import com.nearvanilla.iceCream.modules.info.InfoModule;
 import com.nearvanilla.iceCream.modules.isSlimeChunk.isSlimeChunkModule;
 import com.nearvanilla.iceCream.modules.lightning.LightningModule;
@@ -78,6 +79,7 @@ public final class IceCream extends JavaPlugin {
   private final FirstJoinMessageModule firstJoinMessageModule = new FirstJoinMessageModule();
   private final FlightModule flightModule = new FlightModule();
   private final HatModule hatModule = new HatModule();
+  private final HowManyModule howManyModule = new HowManyModule();
   private final InfoModule infoModule = new InfoModule();
   private final LightningModule lightningModule = new LightningModule();
   private final LocatorBarModule locatorBarModule = new LocatorBarModule();
@@ -127,6 +129,7 @@ public final class IceCream extends JavaPlugin {
     exampleModule.register();
     firstJoinMessageModule.register();
     hatModule.register();
+    howManyModule.register();
     infoModule.register();
     lightningModule.register();
     locatorBarModule.register();

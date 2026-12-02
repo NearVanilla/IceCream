@@ -28,6 +28,7 @@ import com.nearvanilla.iceCream.modules.playerSeen.PlayerSeenModule;
 import com.nearvanilla.iceCream.modules.playerStatus.PlayerStatusModule;
 import com.nearvanilla.iceCream.modules.readOnlyLectern.ReadOnlyLecternModule;
 import com.nearvanilla.iceCream.modules.silenceMobs.SilenceMobsModule;
+import com.nearvanilla.iceCream.modules.sit.SitModule;
 import com.nearvanilla.iceCream.modules.spectator.SpectatorModule;
 import com.nearvanilla.iceCream.modules.staffMode.StaffModeModule;
 import com.nearvanilla.iceCream.modules.tag.TagModule;
@@ -106,6 +107,7 @@ public final class IceCream extends JavaPlugin {
   private final GrowthFreezeModule growthFreezeModule = new GrowthFreezeModule();
   private final MapToolsModule mapToolsModule = new MapToolsModule();
   private final TagModule tagModule = new TagModule();
+  private final SitModule sitModule = new SitModule();
 
   @Override
   public void onEnable() {
@@ -158,6 +160,7 @@ public final class IceCream extends JavaPlugin {
     growthFreezeModule.register();
     mapToolsModule.register();
     tagModule.register();
+    sitModule.register();
   }
 
   @Override
@@ -174,6 +177,7 @@ public final class IceCream extends JavaPlugin {
     unregister("persistentHeadsModule", () -> persistentHeadsModule.unregister());
     unregister("coordinatesHudModule", () -> coordinatesHudModule.unregister());
     unregister("silenceMobsModule", () -> silenceMobsModule.unregister());
+    unregister("sitModule", () -> sitModule.unregister());
     unregister("spectatorModule", () -> spectatorModule.unregister());
     unregister("tagModule", () -> tagModule.unregister());
     unregister("worldTourModule", () -> worldTourModule.unregister());

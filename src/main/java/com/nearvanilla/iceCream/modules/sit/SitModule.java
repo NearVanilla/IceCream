@@ -41,6 +41,7 @@ public class SitModule implements Module {
   private PoseManager manager;
   private final List<Listener> listeners = new ArrayList<>();
   private BukkitTask task;
+  private BukkitTask handsTask;
 
   @Override
   public boolean shouldEnable() {
@@ -90,6 +91,8 @@ public class SitModule implements Module {
           Bukkit.getScheduler()
               .runTaskTimer(
                   IceCream.instance, manager::tick, CHECK_INTERVAL_TICKS, CHECK_INTERVAL_TICKS);
+      handsTask =
+          Bukkit.getScheduler().runTaskTimer(IceCream.instance, manager::hideLyingHands, 1, 1);
       enabled = true;
       IceCream.logger.info("Sit module has been enabled.");
     } catch (Exception exception) {
@@ -112,6 +115,10 @@ public class SitModule implements Module {
     if (task != null) {
       task.cancel();
       task = null;
+    }
+    if (handsTask != null) {
+      handsTask.cancel();
+      handsTask = null;
     }
     for (Listener listener : listeners) HandlerList.unregisterAll(listener);
     listeners.clear();

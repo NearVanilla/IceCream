@@ -425,6 +425,19 @@ public final class PoseManager {
     }
   }
 
+  /**
+   * Keeps every lying player's own hands looking empty to them, see {@link LayBody}. The game sends
+   * a player their real slots again whenever they change or a menu opens, so this runs every tick.
+   */
+  public void hideLyingHands() {
+    for (Map.Entry<UUID, Seated> entry : seated.entrySet()) {
+      LayBody body = entry.getValue().body();
+      if (body == null) continue;
+      Player player = plugin.getServer().getPlayer(entry.getKey());
+      if (player != null) body.hideOwnHands(player);
+    }
+  }
+
   /** Stands everyone up and removes every seat and body, such as when the module shuts down. */
   public void standAll() {
     for (UUID id : List.copyOf(seated.keySet())) {

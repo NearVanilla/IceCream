@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mannequin;
@@ -28,6 +29,15 @@ import org.bukkit.util.Vector;
  * drops if it dies anyway. The player's own equipment is hidden from other players by sending them
  * empty slots, which changes nothing on the server.
  *
+ * <p>The lying player would otherwise see their held items twice, once in their own first person
+ * hand and once in the mannequin's hands. So their own client is shown empty hands: the game lets a
+ * player be sent equipment for themselves, which their client writes into its selected hotbar slot
+ * and off hand slot. Only their client changes, while the server keeps the real items and decides
+ * every use, drop and inventory click with them, so nothing can be duplicated or lost. The one
+ * exception is creative mode, where the server takes the client's word for what a slot holds, so
+ * creative players are never shown empty hands. The real slots are sent again when the player gets
+ * up.
+ *
  * @author 105hua
  * @version 1.0
  * @since 2026-12-01
@@ -38,6 +48,9 @@ public final class LayBody {
 
   /** How far the body's head is from its feet, for a player model. */
   static final double BODY_LENGTH = 1.45;
+
+  /** Stands for no hotbar slot having been emptied on the lying player's client. */
+  private static final int NO_SLOT = -1;
 
   private static final EquipmentSlot[] SLOTS = {
     EquipmentSlot.HEAD,
@@ -59,6 +72,9 @@ public final class LayBody {
   private final Mannequin mannequin;
   private final Location place;
   private final boolean wasInvisible;
+
+  /** The hotbar slot the lying player's client was last shown empty, or {@link #NO_SLOT}. */
+  private int hiddenSlot = NO_SLOT;
 
   private LayBody(Mannequin mannequin, Location place, boolean wasInvisible) {
     this.mannequin = mannequin;
@@ -112,6 +128,7 @@ public final class LayBody {
     layBody.copyEquipment(player);
     player.setInvisible(true);
     layBody.hideEquipment(player);
+    layBody.hideOwnHands(player);
     return layBody;
   }
 
@@ -196,6 +213,72 @@ public final class LayBody {
   }
 
   /**
+   * Shows the lying player empty hands in first person, so they see their held items only on the
+   * mannequin. If their selected hotbar slot changed since they were last shown empty hands, their
+   * real inventory is sent first so the slot they left shows its item again. Creative players are
+   * left alone, see the class description.
+   *
+   * @param player the lying player
+   */
+  public void hideOwnHands(Player player) {
+    int slot = player.getInventory().getHeldItemSlot();
+    if (hiddenSlot != NO_SLOT && hiddenSlot != slot) player.updateInventory();
+    hiddenSlot = slot;
+    if (player.getGameMode() == GameMode.CREATIVE) return;
+    EntityEquipment equipment = player.getEquipment();
+    if (equipment.getItemInMainHand().isEmpty() && equipment.getItemInOffHand().isEmpty()) return;
+    sendEmptyHands(player);
+  }
+
+  /**
+   * Handles the lying player selecting another hotbar slot. Their client has already switched, so
+   * their real inventory is sent to show the slot they left again, and the new one is emptied.
+   *
+   * @param player the lying player
+   * @param newSlot the slot they selected
+   * @param allowed false if the change was cancelled, in which case the game puts them back on the
+   *     old slot after this and the old slot is emptied again on the next check instead
+   */
+  public void heldSlotChanged(Player player, int newSlot, boolean allowed) {
+    player.updateInventory();
+    if (!allowed) {
+      hiddenSlot = NO_SLOT;
+      return;
+    }
+    hiddenSlot = newSlot;
+    if (player.getGameMode() == GameMode.CREATIVE) return;
+    ItemStack held = player.getInventory().getItem(newSlot);
+    boolean emptyHands =
+        (held == null || held.isEmpty()) && player.getEquipment().getItemInOffHand().isEmpty();
+    if (!emptyHands) sendEmptyHands(player);
+  }
+
+  /**
+   * Sends the lying player their real inventory and held items again, undoing {@link
+   * #hideOwnHands(Player)}.
+   *
+   * @param player the lying player
+   */
+  public void showOwnHands(Player player) {
+    hiddenSlot = NO_SLOT;
+    player.updateInventory();
+    // Updating the inventory of a player with another menu open, such as a chest, leaves out the
+    // off hand, so both hands are sent as well.
+    EntityEquipment equipment = player.getEquipment();
+    Map<EquipmentSlot, ItemStack> real = new EnumMap<>(EquipmentSlot.class);
+    real.put(EquipmentSlot.HAND, equipment.getItemInMainHand());
+    real.put(EquipmentSlot.OFF_HAND, equipment.getItemInOffHand());
+    player.sendEquipmentChange(player, real);
+  }
+
+  private static void sendEmptyHands(Player player) {
+    Map<EquipmentSlot, ItemStack> empty = new EnumMap<>(EquipmentSlot.class);
+    empty.put(EquipmentSlot.HAND, ItemStack.empty());
+    empty.put(EquipmentSlot.OFF_HAND, ItemStack.empty());
+    player.sendEquipmentChange(player, empty);
+  }
+
+  /**
    * Removes the mannequin and shows the player and their equipment again.
    *
    * @param player the player getting up
@@ -210,6 +293,7 @@ public final class LayBody {
       player.addPotionEffect(invisibility);
     }
     if (!player.isOnline()) return;
+    showOwnHands(player);
     Map<EquipmentSlot, ItemStack> real = new EnumMap<>(EquipmentSlot.class);
     EntityEquipment equipment = player.getEquipment();
     for (EquipmentSlot slot : SLOTS) real.put(slot, equipment.getItem(slot));

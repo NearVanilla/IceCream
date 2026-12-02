@@ -5,6 +5,7 @@ import com.nearvanilla.iceCream.modules.sit.PoseManager.Kind;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
 import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import java.util.Optional;
+import org.bukkit.GameMode;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,6 +16,8 @@ import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityDismountEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerGameModeChangeEvent;
+import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -23,7 +26,8 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Stands players up when they get off their seat, leave, die, teleport or lose their seat block,
- * moves a crawler's barrier as they move, and keeps a lying player's equipment hidden.
+ * moves a crawler's barrier as they move, and keeps a lying player's equipment hidden, including
+ * their own held items from themselves.
  *
  * @author 105hua
  * @version 1.0
@@ -182,5 +186,33 @@ public class PoseListener implements Listener {
                           body.copyEquipment(lying);
                           body.hideEquipment(lying);
                         }));
+  }
+
+  /**
+   * Shows a lying player the hotbar slot they left and empties the one they selected, see {@link
+   * com.nearvanilla.iceCream.modules.sit.LayBody}. Cancelled changes are handled too, as the
+   * player's client has already switched slot.
+   *
+   * @param event the change
+   */
+  @EventHandler(priority = EventPriority.MONITOR)
+  public void onHeldSlotChange(PlayerItemHeldEvent event) {
+    Player player = event.getPlayer();
+    manager
+        .bodyOf(player)
+        .ifPresent(body -> body.heldSlotChanged(player, event.getNewSlot(), !event.isCancelled()));
+  }
+
+  /**
+   * Shows a lying player who switches to creative mode their real hands before their client is told
+   * it is in creative mode, as a creative client is trusted with what its slots hold.
+   *
+   * @param event the change
+   */
+  @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+  public void onGameModeChange(PlayerGameModeChangeEvent event) {
+    if (event.getNewGameMode() != GameMode.CREATIVE) return;
+    Player player = event.getPlayer();
+    manager.bodyOf(player).ifPresent(body -> body.showOwnHands(player));
   }
 }

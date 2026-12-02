@@ -26,7 +26,8 @@ import org.bukkit.util.Vector;
  * copies must never reach a player, so the mannequin is invulnerable, never saved with the world,
  * and the module cancels damage to it, clicks on it and dispensers equipping it, and clears its
  * drops if it dies anyway. The player's own equipment is hidden from other players by sending them
- * empty slots, which changes nothing on the server.
+ * empty slots, and the mannequin's hands are shown empty to the lying player alone, as they already
+ * see their held item in first person. Neither changes anything on the server.
  *
  * @author 105hua
  * @version 1.0
@@ -47,6 +48,8 @@ public final class LayBody {
     EquipmentSlot.HAND,
     EquipmentSlot.OFF_HAND
   };
+
+  private static final EquipmentSlot[] HANDS = {EquipmentSlot.HAND, EquipmentSlot.OFF_HAND};
 
   /** Gives a mannequin a player's skin, skin layers and main hand. */
   public static final BiConsumer<Mannequin, Player> COPY_SKIN =
@@ -193,6 +196,20 @@ public final class LayBody {
     Map<EquipmentSlot, ItemStack> empty = new EnumMap<>(EquipmentSlot.class);
     for (EquipmentSlot slot : SLOTS) empty.put(slot, ItemStack.empty());
     viewer.sendEquipmentChange(player, empty);
+  }
+
+  /**
+   * Shows the lying player their mannequin with empty hands. They already see their own held item
+   * in first person, so without this they would see it twice. Only that player is sent the empty
+   * hands, so everyone else still sees the mannequin holding the items, and nothing changes on the
+   * server.
+   *
+   * @param player the lying player
+   */
+  public void hideHandsFrom(Player player) {
+    Map<EquipmentSlot, ItemStack> empty = new EnumMap<>(EquipmentSlot.class);
+    for (EquipmentSlot slot : HANDS) empty.put(slot, ItemStack.empty());
+    player.sendEquipmentChange(mannequin, empty);
   }
 
   /**

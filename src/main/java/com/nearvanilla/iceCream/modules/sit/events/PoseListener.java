@@ -6,6 +6,7 @@ import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
 import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import java.util.Optional;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -23,7 +24,8 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Stands players up when they get off their seat, leave, die, teleport or lose their seat block,
- * moves a crawler's barrier as they move, and keeps a lying player's equipment hidden.
+ * moves a crawler's barrier as they move, and keeps a lying player's equipment hidden. A lying
+ * player is also shown their mannequin with empty hands, so they do not see their held item twice.
  *
  * @author 105hua
  * @version 1.0
@@ -141,46 +143,75 @@ public class PoseListener implements Listener {
   }
 
   /**
-   * Hides a lying player's equipment from a player who has just started seeing them. The game sends
-   * the real equipment as it starts tracking, so it is hidden on the next tick.
+   * Hides a lying player's equipment from a player who has just started seeing them, and empties
+   * the hands of a lying player's mannequin when that player starts seeing it. The game sends the
+   * real equipment as it starts tracking, so it is hidden on the next tick.
    *
    * @param event the tracking
    */
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onTrack(PlayerTrackEntityEvent event) {
-    if (!(event.getEntity() instanceof Player lying)) return;
-    if (manager.bodyOf(lying).isEmpty()) return;
     Player viewer = event.getPlayer();
-    plugin
-        .getServer()
-        .getScheduler()
-        .runTask(
-            plugin,
-            () -> manager.bodyOf(lying).ifPresent(body -> body.hideEquipmentFrom(viewer, lying)));
+    if (event.getEntity() instanceof Player lying) {
+      if (manager.bodyOf(lying).isEmpty()) return;
+      runNextTick(
+          () -> manager.bodyOf(lying).ifPresent(body -> body.hideEquipmentFrom(viewer, lying)));
+    } else if (isBodyOf(viewer, event.getEntity())) {
+      hideHandsNextTick(viewer, event.getEntity());
+    }
   }
 
   /**
-   * Dresses a lying player's mannequin in their new equipment and hides it on them again. The game
-   * sends the change to everyone after this event, so it is handled on the next tick.
+   * Dresses a lying player's mannequin in their new equipment and hides it on them again, and
+   * empties the mannequin's hands again for that player when its equipment changes. The game sends
+   * the change to everyone after this event, so it is handled on the next tick.
    *
    * @param event the change
    */
   @EventHandler(priority = EventPriority.MONITOR)
   public void onEquipmentChange(EntityEquipmentChangedEvent event) {
-    if (!(event.getEntity() instanceof Player lying)) return;
-    if (manager.bodyOf(lying).isEmpty()) return;
-    plugin
-        .getServer()
-        .getScheduler()
-        .runTask(
-            plugin,
-            () ->
-                manager
-                    .bodyOf(lying)
-                    .ifPresent(
-                        body -> {
-                          body.copyEquipment(lying);
-                          body.hideEquipment(lying);
-                        }));
+    Entity entity = event.getEntity();
+    if (entity instanceof Player lying) {
+      if (manager.bodyOf(lying).isEmpty()) return;
+      runNextTick(
+          () ->
+              manager
+                  .bodyOf(lying)
+                  .ifPresent(
+                      body -> {
+                        body.copyEquipment(lying);
+                        body.hideEquipment(lying);
+                      }));
+      return;
+    }
+    manager
+        .ownerOf(entity)
+        .map(plugin.getServer()::getPlayer)
+        .filter(owner -> isBodyOf(owner, entity))
+        .ifPresent(owner -> hideHandsNextTick(owner, entity));
+  }
+
+  /** Checks whether an entity is a player's lying body. */
+  private boolean isBodyOf(Player player, Entity entity) {
+    return manager.bodyOf(player).filter(body -> body.is(entity)).isPresent();
+  }
+
+  /**
+   * Empties the hands of a lying player's mannequin for that player on the next tick, if they are
+   * still lying on it then.
+   */
+  private void hideHandsNextTick(Player player, Entity mannequin) {
+    runNextTick(
+        () -> {
+          if (!player.isOnline()) return;
+          manager
+              .bodyOf(player)
+              .filter(body -> body.is(mannequin))
+              .ifPresent(body -> body.hideHandsFrom(player));
+        });
+  }
+
+  private void runNextTick(Runnable task) {
+    plugin.getServer().getScheduler().runTask(plugin, task);
   }
 }

@@ -22,7 +22,7 @@ class VillagerOptimisationConfigTest {
         triggerNames,
         new Exemptions(true, true, true, true),
         new VillagerOptimisationConfig.Restock(true, 2.0, true),
-        new VillagerOptimisationConfig.Messages("frozen", "unfrozen", "stats"));
+        TestVillagers.messages());
   }
 
   @Test

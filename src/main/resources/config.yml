@@ -240,6 +240,14 @@ modules:
       unfrozen: '<gray>Villager AI <green>turned back on</green></gray>'
       # One line per world. Placeholders: <world>, <confined>, <nametag> and <total>.
       stats: '<gray><white><world></white>: <white><confined></white> confined, <white><nametag></white> name tagged, <white><total></white> villagers</gray>'
+      # Sent by /villageroptimisation disable. Placeholder: <released>, the loaded villagers given their AI back.
+      disabled: '<gray>Villager Optimisation <red>turned off</red>. AI turned back on for <white><released></white> loaded villagers, and the rest get it back as they load.</gray>'
+      enabled: '<gray>Villager Optimisation <green>turned on</green>.</gray>'
+      already-disabled: '<gray>Villager Optimisation is already off.</gray>'
+      already-enabled: '<gray>Villager Optimisation is already on.</gray>'
+      enable-failed: '<red>Villager Optimisation could not be turned on. Check the console.</red>'
+      # Sent when disable or enable could not save the change to config.yml.
+      not-saved: '<red>The change could not be saved to config.yml, so it lasts until the server restarts. Check the console.</red>'
   maptools:
     enabled: true
     layer-label: 'Claims'

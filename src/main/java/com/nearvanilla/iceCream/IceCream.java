@@ -32,6 +32,7 @@ import com.nearvanilla.iceCream.modules.spectator.SpectatorModule;
 import com.nearvanilla.iceCream.modules.staffMode.StaffModeModule;
 import com.nearvanilla.iceCream.modules.tag.TagModule;
 import com.nearvanilla.iceCream.modules.trialVaultReset.TrialVaultResetModule;
+import com.nearvanilla.iceCream.modules.villagerOptimisation.VillagerOptimisationModule;
 import com.nearvanilla.iceCream.modules.vineGrowth.VineGrowthModule;
 import com.nearvanilla.iceCream.modules.wanderful.WanderfulModule;
 import com.nearvanilla.iceCream.modules.wanderingTrades.WanderingTradesModule;
@@ -106,6 +107,8 @@ public final class IceCream extends JavaPlugin {
   private final GrowthFreezeModule growthFreezeModule = new GrowthFreezeModule();
   private final MapToolsModule mapToolsModule = new MapToolsModule();
   private final TagModule tagModule = new TagModule();
+  private final VillagerOptimisationModule villagerOptimisationModule =
+      new VillagerOptimisationModule();
 
   @Override
   public void onEnable() {
@@ -158,6 +161,7 @@ public final class IceCream extends JavaPlugin {
     growthFreezeModule.register();
     mapToolsModule.register();
     tagModule.register();
+    villagerOptimisationModule.register();
   }
 
   @Override
@@ -176,6 +180,7 @@ public final class IceCream extends JavaPlugin {
     unregister("silenceMobsModule", () -> silenceMobsModule.unregister());
     unregister("spectatorModule", () -> spectatorModule.unregister());
     unregister("tagModule", () -> tagModule.unregister());
+    unregister("villagerOptimisationModule", () -> villagerOptimisationModule.unregister());
     unregister("worldTourModule", () -> worldTourModule.unregister());
     unregister("wanderingTradesModule", () -> wanderingTradesModule.unregister());
   }

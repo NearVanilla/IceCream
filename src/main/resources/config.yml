@@ -210,6 +210,36 @@ modules:
       resumed: '<gray>Growth <green>resumed</green></gray>'
       # Shown when bone meal is used on a frozen plant. The bone meal is not used up.
       bone-meal-blocked: '<gray>This plant''s growth is <aqua>frozen</aqua></gray>'
+  villageroptimisation:
+    enabled: true
+    # Turn the AI off for villagers that cannot leave a 1x1 space, such as trading hall villagers.
+    auto-freeze: true
+    # Seconds between checks of every loaded villager (a whole number, at least 5).
+    scan-interval-seconds: 30
+    # Name tag names that turn a villager's AI off. Not case sensitive. Renaming turns it back on.
+    trigger-names:
+      - 'nobrain'
+      - 'no brain'
+    # Villagers that auto-freeze leaves alone. Name tags ignore these.
+    exemptions:
+      # Never traded with, so their trades can still be rerolled.
+      skip-untraded: true
+      # Unemployed villagers and nitwits, so they can still take a job.
+      skip-unemployed: true
+      # Villagers with a bed, so iron farms and breeders keep working.
+      skip-with-bed: true
+      skip-babies: true
+    restock:
+      enabled: true
+      # How close in blocks a frozen villager must be to its workstation to restock (more than 0).
+      workstation-distance: 2.0
+      # Only restock during vanilla work hours (2000 to 9000 ticks into the day).
+      work-hours-only: true
+    messages:
+      frozen: '<gray>Villager AI <aqua>turned off</aqua></gray>'
+      unfrozen: '<gray>Villager AI <green>turned back on</green></gray>'
+      # One line per world. Placeholders: <world>, <confined>, <nametag> and <total>.
+      stats: '<gray><white><world></white>: <white><confined></white> confined, <white><nametag></white> name tagged, <white><total></white> villagers</gray>'
   maptools:
     enabled: true
     layer-label: 'Claims'

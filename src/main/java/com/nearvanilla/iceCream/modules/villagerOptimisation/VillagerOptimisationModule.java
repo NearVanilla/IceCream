@@ -5,6 +5,8 @@ import com.nearvanilla.iceCream.modules.Module;
 import com.nearvanilla.iceCream.modules.villagerOptimisation.commands.VillagerOptimisationCommand;
 import com.nearvanilla.iceCream.modules.villagerOptimisation.events.ReleaseListener;
 import com.nearvanilla.iceCream.modules.villagerOptimisation.events.VillagerOptimisationListener;
+import java.io.File;
+import java.io.IOException;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -20,8 +22,9 @@ import org.bukkit.scheduler.BukkitTask;
  * space, such as trading hall villagers, and for villagers players name with a trigger name tag.
  * Frozen villagers still trade, restock and level up.
  *
- * <p>When the module is turned off in the config, it instead turns the AI back on for the villagers
- * it froze, as they load.
+ * <p>When the module is off, whether in the config or with {@code /villageroptimisation disable},
+ * it instead turns the AI back on for the villagers it froze, as they load. Its commands are
+ * registered either way, so staff can turn it on and off without a restart.
  *
  * @author 105hua
  * @version 1.0
@@ -44,7 +47,7 @@ public class VillagerOptimisationModule implements Module {
 
   @Override
   public boolean shouldEnable() {
-    return IceCream.config.getBoolean("modules.villageroptimisation.enabled", false);
+    return IceCream.config.getBoolean(VillagerOptimisationConfig.ENABLED_PATH, false);
   }
 
   @Override
@@ -54,7 +57,8 @@ public class VillagerOptimisationModule implements Module {
 
   @Override
   public void registerCommands() {
-    IceCream.annotationParser.parse(new VillagerOptimisationCommand(config.messages(), store));
+    IceCream.annotationParser.parse(
+        new VillagerOptimisationCommand(config.messages(), store, this));
   }
 
   @Override
@@ -71,30 +75,82 @@ public class VillagerOptimisationModule implements Module {
 
   @Override
   public void register() {
-    if (enabled) return;
-    store = new FreezeStore(IceCream.instance.namespace());
-    if (!shouldEnable()) {
-      releaseFrozenVillagers();
-      IceCream.logger.info(
-          "Villager Optimisation module is disabled. Villagers it froze get their AI back as they"
-              + " load.");
-      return;
-    }
+    if (store != null) return;
     try {
+      store = new FreezeStore(IceCream.instance.namespace());
       config = VillagerOptimisationConfig.load();
-      freezer = new VillagerFreezer(config, store, new Confinement(Terrain.collisionShapes()));
       registerPermission();
       registerCommands();
+    } catch (Exception exception) {
+      IceCream.logger.log(
+          Level.SEVERE, "Failed to register Villager Optimisation module.", exception);
+      return;
+    }
+    if (shouldEnable()) {
+      if (start()) IceCream.logger.info("Villager Optimisation module has been enabled.");
+      return;
+    }
+    releaseFrozenVillagers();
+    IceCream.logger.info(
+        "Villager Optimisation module is disabled. Villagers it froze get their AI back as they"
+            + " load.");
+  }
+
+  /**
+   * Turns the module off until it is turned on again: stops freezing villagers and turns the AI
+   * back on for every villager it froze, the loaded ones now and the rest as their chunks load.
+   *
+   * @return how many loaded villagers got their AI back
+   */
+  public int disable() {
+    stop();
+    return releaseFrozenVillagers();
+  }
+
+  /**
+   * Turns the module on again after {@link #disable()} or when the config had it off.
+   *
+   * @return true if the module is now on
+   */
+  public boolean enable() {
+    if (enabled) return true;
+    stop();
+    return start();
+  }
+
+  /**
+   * Saves whether the module is on to config.yml, so the choice lasts after a restart.
+   *
+   * @param value whether the module is on
+   * @return true if the file was written
+   */
+  public boolean saveEnabled(boolean value) {
+    IceCream.config.set(VillagerOptimisationConfig.ENABLED_PATH, value);
+    try {
+      IceCream.config.save(new File(IceCream.instance.getDataFolder(), "config.yml"));
+      return true;
+    } catch (IOException exception) {
+      IceCream.logger.log(
+          Level.SEVERE,
+          "Could not save the Villager Optimisation setting to config.yml.",
+          exception);
+      return false;
+    }
+  }
+
+  private boolean start() {
+    try {
+      freezer = new VillagerFreezer(config, store, new Confinement(Terrain.collisionShapes()));
       registerEvents();
       long interval = (long) config.scanIntervalSeconds() * TICKS_PER_SECOND;
       scanTask =
           Bukkit.getScheduler().runTaskTimer(IceCream.instance, this::scan, interval, interval);
       enabled = true;
-      IceCream.logger.info("Villager Optimisation module has been enabled.");
+      return true;
     } catch (Exception exception) {
-      IceCream.logger.log(
-          Level.SEVERE, "Failed to register Villager Optimisation module.", exception);
-      unregister();
+      IceCream.logger.log(Level.SEVERE, "Failed to start Villager Optimisation module.", exception);
+      stop();
+      return false;
     }
   }
 
@@ -107,8 +163,12 @@ public class VillagerOptimisationModule implements Module {
     }
   }
 
-  /** Unfreezes the loaded villagers the module froze, and the rest as their chunks load. */
-  private void releaseFrozenVillagers() {
+  /**
+   * Unfreezes the loaded villagers the module froze, and the rest as their chunks load.
+   *
+   * @return how many loaded villagers were unfrozen
+   */
+  private int releaseFrozenVillagers() {
     int released = 0;
     for (World world : Bukkit.getWorlds()) {
       for (Villager villager : world.getEntitiesByClass(Villager.class)) {
@@ -120,6 +180,7 @@ public class VillagerOptimisationModule implements Module {
     }
     listener = new ReleaseListener(store);
     IceCream.instance.getServer().getPluginManager().registerEvents(listener, IceCream.instance);
+    return released;
   }
 
   /**
@@ -142,6 +203,10 @@ public class VillagerOptimisationModule implements Module {
    * frozen when the server starts again.
    */
   public void unregister() {
+    stop();
+  }
+
+  private void stop() {
     if (scanTask != null) {
       scanTask.cancel();
       scanTask = null;

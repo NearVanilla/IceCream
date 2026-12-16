@@ -14,6 +14,20 @@ import org.mockbukkit.mockbukkit.persistence.PersistentDataContainerMock;
 
 /** Builds Mockito villagers with a real data container, awareness and name. */
 public final class TestVillagers {
+  /** Messages named after their field, with the stats line from the command test. */
+  public static VillagerOptimisationConfig.Messages messages() {
+    return new VillagerOptimisationConfig.Messages(
+        "frozen",
+        "unfrozen",
+        "<world>: <confined> confined, <nametag> tagged, <total> total",
+        "disabled <released>",
+        "enabled",
+        "already disabled",
+        "already enabled",
+        "enable failed",
+        "not saved");
+  }
+
   private TestVillagers() {}
 
   /**

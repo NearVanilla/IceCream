@@ -47,7 +47,7 @@ class VillagerOptimisationListenerTest {
           new com.nearvanilla.iceCream.modules.villagerOptimisation.Exemptions(
               true, true, true, true),
           new VillagerOptimisationConfig.Restock(true, 2.0, true),
-          new VillagerOptimisationConfig.Messages("frozen", "unfrozen", "stats"));
+          TestVillagers.messages());
 
   private final FreezeStore store = new FreezeStore("icecream");
   private final List<Runnable> nextTick = new ArrayList<>();

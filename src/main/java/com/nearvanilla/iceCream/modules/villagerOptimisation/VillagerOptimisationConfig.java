@@ -52,6 +52,35 @@ public record VillagerOptimisationConfig(
       "<gray><white><world></white>: <white><confined></white> confined, <white><nametag></white>"
           + " name tagged, <white><total></white> villagers</gray>";
 
+  /** The default message for turning the module off with the disable command. */
+  public static final String DEFAULT_DISABLED =
+      "<gray>Villager Optimisation <red>turned off</red>. AI turned back on for <white><released>"
+          + "</white> loaded villagers, and the rest get it back as they load.</gray>";
+
+  /** The default message for turning the module on with the enable command. */
+  public static final String DEFAULT_ENABLED =
+      "<gray>Villager Optimisation <green>turned on</green>.</gray>";
+
+  /** The default message for the disable command when the module is already off. */
+  public static final String DEFAULT_ALREADY_DISABLED =
+      "<gray>Villager Optimisation is already off.</gray>";
+
+  /** The default message for the enable command when the module is already on. */
+  public static final String DEFAULT_ALREADY_ENABLED =
+      "<gray>Villager Optimisation is already on.</gray>";
+
+  /** The default message for when turning the module on fails. */
+  public static final String DEFAULT_ENABLE_FAILED =
+      "<red>Villager Optimisation could not be turned on. Check the console.</red>";
+
+  /** The default message for when the enabled setting could not be saved to the config file. */
+  public static final String DEFAULT_NOT_SAVED =
+      "<red>The change could not be saved to config.yml, so it lasts until the server restarts."
+          + " Check the console.</red>";
+
+  /** The config path of the module's enabled setting. */
+  public static final String ENABLED_PATH = "modules.villageroptimisation.enabled";
+
   private static final String PATH = "modules.villageroptimisation.";
   private static final List<String> DEFAULT_TRIGGER_NAMES = List.of("nobrain", "no brain");
 
@@ -71,8 +100,23 @@ public record VillagerOptimisationConfig(
    * @param unfrozen sent in the action bar when renaming a villager unfreezes it
    * @param stats one line of the stats command, with {@code <world>}, {@code <confined>}, {@code
    *     <nametag>} and {@code <total>}
+   * @param disabled sent when the disable command turns the module off, with {@code <released>}
+   * @param enabled sent when the enable command turns the module on
+   * @param alreadyDisabled sent when the disable command runs while the module is off
+   * @param alreadyEnabled sent when the enable command runs while the module is on
+   * @param enableFailed sent when the enable command could not turn the module on
+   * @param notSaved sent when the enabled setting could not be saved to the config file
    */
-  public record Messages(String frozen, String unfrozen, String stats) {}
+  public record Messages(
+      String frozen,
+      String unfrozen,
+      String stats,
+      String disabled,
+      String enabled,
+      String alreadyDisabled,
+      String alreadyEnabled,
+      String enableFailed,
+      String notSaved) {}
 
   /** Creates the settings, lower casing the trigger names. */
   public VillagerOptimisationConfig {
@@ -114,7 +158,13 @@ public record VillagerOptimisationConfig(
         new Messages(
             IceCream.config.getString(PATH + "messages.frozen", DEFAULT_FROZEN),
             IceCream.config.getString(PATH + "messages.unfrozen", DEFAULT_UNFROZEN),
-            IceCream.config.getString(PATH + "messages.stats", DEFAULT_STATS)));
+            IceCream.config.getString(PATH + "messages.stats", DEFAULT_STATS),
+            IceCream.config.getString(PATH + "messages.disabled", DEFAULT_DISABLED),
+            IceCream.config.getString(PATH + "messages.enabled", DEFAULT_ENABLED),
+            IceCream.config.getString(PATH + "messages.already-disabled", DEFAULT_ALREADY_DISABLED),
+            IceCream.config.getString(PATH + "messages.already-enabled", DEFAULT_ALREADY_ENABLED),
+            IceCream.config.getString(PATH + "messages.enable-failed", DEFAULT_ENABLE_FAILED),
+            IceCream.config.getString(PATH + "messages.not-saved", DEFAULT_NOT_SAVED)));
   }
 
   /**

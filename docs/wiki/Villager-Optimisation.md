@@ -68,12 +68,24 @@ The villager's work sound plays at the workstation when it restocks.
 
 Frozen villagers stay frozen when the server restarts. When the module is turned off (`enabled: false`), it turns the AI back on for every villager it froze: loaded villagers when the server starts, and the rest as their chunks load. Villagers it did not freeze are not touched.
 
+If the module causes problems on a live server, run `/villageroptimisation disable`. It works straight away, with no restart:
+
+- The module stops freezing villagers and stops restocking frozen ones.
+- Every loaded villager it froze gets its AI back, and the rest get it back as their chunks load.
+- It saves `enabled: false` to config.yml, so the module stays off after a restart.
+
+`/villageroptimisation enable` turns it back on and saves `enabled: true`. Villagers are frozen again at the next check. Both commands log who ran them to the console. If config.yml cannot be saved, the command says so, and the change only lasts until the server restarts.
+
 ## Commands and permissions
 
 | Command | Permission | Lets you |
 | --- | --- | --- |
 | None, use a name tag | `icecream.modules.villageroptimisation.nametag` | Freeze a villager with a name tag. Everyone has it. |
 | `/villageroptimisation stats` | `icecream.modules.villageroptimisation.stats` | See, for each world, the loaded villagers and how many are frozen by confinement and by name tag. Operators have it. |
+| `/villageroptimisation disable` | `icecream.modules.villageroptimisation.admin` | Turn the module off and give every villager it froze its AI back (see Turning the module off). Operators have it. |
+| `/villageroptimisation enable` | `icecream.modules.villageroptimisation.admin` | Turn the module back on. Operators have it. |
+
+The commands work while the module is off, so staff can turn it on again without a restart.
 
 Without the name tag permission, naming a villager `nobrain` only names it. Renaming a name tagged villager unfreezes it whoever does it.
 
@@ -111,9 +123,17 @@ modules:
       unfrozen: '<gray>Villager AI <green>turned back on</green></gray>'
       # One line per world. Placeholders: <world>, <confined>, <nametag> and <total>.
       stats: '<gray><white><world></white>: <white><confined></white> confined, <white><nametag></white> name tagged, <white><total></white> villagers</gray>'
+      # Sent by /villageroptimisation disable. Placeholder: <released>, the loaded villagers given their AI back.
+      disabled: '<gray>Villager Optimisation <red>turned off</red>. AI turned back on for <white><released></white> loaded villagers, and the rest get it back as they load.</gray>'
+      enabled: '<gray>Villager Optimisation <green>turned on</green>.</gray>'
+      already-disabled: '<gray>Villager Optimisation is already off.</gray>'
+      already-enabled: '<gray>Villager Optimisation is already on.</gray>'
+      enable-failed: '<red>Villager Optimisation could not be turned on. Check the console.</red>'
+      # Sent when disable or enable could not save the change to config.yml.
+      not-saved: '<red>The change could not be saved to config.yml, so it lasts until the server restarts. Check the console.</red>'
 ```
 
-The messages are MiniMessage. An empty `frozen` or `unfrozen` message is not sent.
+The messages are MiniMessage. An empty message, other than `stats`, is not sent.
 
 A `scan-interval-seconds` under 5 or not a whole number falls back to 30, and a `workstation-distance` that is not a number more than 0 falls back to 2.0. Each logs a warning when the plugin starts.
 

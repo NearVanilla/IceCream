@@ -65,6 +65,7 @@ class VillagerOptimisationListenerTest {
     VillagerOptimisationModule.registerPermission();
     player = server.addPlayer();
     confinement = mock(Confinement.class);
+    when(confinement.canCheck(any())).thenReturn(true);
     restocker = mock(Restocker.class);
     freezer = new VillagerFreezer(CONFIG, store, confinement);
     listener = new VillagerOptimisationListener(CONFIG, store, freezer, restocker, nextTick::add);

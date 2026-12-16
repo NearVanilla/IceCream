@@ -229,6 +229,21 @@ class ConfinementTest {
   }
 
   @Test
+  void canOnlyCheckWhileTheNeighbouringChunksAreLoaded() {
+    Villager villager = TestVillagers.villager();
+    when(villager.getLocation()).thenReturn(new Location(world, X + 0.5, Y, Z + 0.5));
+    world.loadChunk(-1, 0);
+    world.loadChunk(0, -1);
+    world.loadChunk(0, 0);
+
+    assertTrue(confinement.canCheck(villager));
+    world.unloadChunk(-1, 0);
+    assertFalse(confinement.canCheck(villager));
+    when(villager.isInsideVehicle()).thenReturn(true);
+    assertTrue(confinement.canCheck(villager));
+  }
+
+  @Test
   void villagersInVehiclesAreConfined() {
     Villager villager = TestVillagers.villager();
     when(villager.isInsideVehicle()).thenReturn(true);

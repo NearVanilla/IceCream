@@ -3,6 +3,7 @@ package com.nearvanilla.iceCream.modules.villagerOptimisation;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.Tag;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.type.Door;
@@ -46,7 +47,30 @@ public final class Confinement {
   }
 
   /**
-   * Checks whether a villager cannot leave the space it is in.
+   * Checks whether the blocks around a villager are loaded, so {@link #isConfined(Villager)} can
+   * read them without loading chunks on the main thread. A villager at the edge of a chunk has
+   * neighbouring blocks in the next chunk, which may not be loaded.
+   *
+   * @param villager the villager
+   * @return true if the confinement check can run
+   */
+  public boolean canCheck(Villager villager) {
+    if (villager.isInsideVehicle()) return true;
+    Location feet = villager.getLocation();
+    World world = feet.getWorld();
+    int x = feet.getBlockX();
+    int z = feet.getBlockZ();
+    for (BlockFace side : SIDES) {
+      if (!world.isChunkLoaded((x + side.getModX()) >> 4, (z + side.getModZ()) >> 4)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * Checks whether a villager cannot leave the space it is in. Call {@link #canCheck(Villager)}
+   * first.
    *
    * @param villager the villager
    * @return true if the villager is confined

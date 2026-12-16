@@ -37,6 +37,15 @@ class RestockPolicyTest {
   }
 
   @Test
+  void countStartsAgainLongAfterTheLastRestockOnTheSameDay() {
+    RestockState twice = new RestockState(2, 3, 10_000);
+
+    assertFalse(RestockPolicy.mayRestock(twice, 3, 22_000));
+    assertTrue(RestockPolicy.mayRestock(twice, 3, 22_001));
+    assertEquals(new RestockState(1, 3, 22_001), RestockPolicy.afterRestock(twice, 3, 22_001));
+  }
+
+  @Test
   void afterRestockCountsUpWithinADay() {
     assertEquals(
         new RestockState(1, 3, 500), RestockPolicy.afterRestock(RestockState.NONE, 3, 500));

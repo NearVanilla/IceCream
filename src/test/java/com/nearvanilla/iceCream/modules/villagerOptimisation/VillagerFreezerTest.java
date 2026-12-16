@@ -29,6 +29,7 @@ class VillagerFreezerTest {
   void setUp() {
     MockBukkit.mock();
     confinement = mock(Confinement.class);
+    when(confinement.canCheck(any())).thenReturn(true);
     freezer = freezer(true);
     villager = TestVillagers.villager();
   }
@@ -53,6 +54,30 @@ class VillagerFreezerTest {
 
   private void confine(boolean confined) {
     when(confinement.isConfined(villager)).thenReturn(confined);
+  }
+
+  @Test
+  void stateStaysWhileTheConfinementCannotBeChecked() {
+    confine(true);
+    freezer.evaluate(villager);
+    when(confinement.canCheck(villager)).thenReturn(false);
+    confine(false);
+
+    freezer.evaluate(villager);
+
+    assertFalse(villager.isAware());
+    assertEquals(FreezeReason.CONFINED, store.reason(villager));
+  }
+
+  @Test
+  void freeVillagerIsNotFrozenWhileTheConfinementCannotBeChecked() {
+    when(confinement.canCheck(villager)).thenReturn(false);
+    confine(true);
+
+    freezer.evaluate(villager);
+
+    assertTrue(villager.isAware());
+    assertNull(store.reason(villager));
   }
 
   @Test

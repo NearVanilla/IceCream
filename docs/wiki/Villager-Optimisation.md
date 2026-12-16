@@ -57,10 +57,10 @@ The module never unfreezes a villager it did not freeze itself, such as one anot
 
 Vanilla villagers restock while they work at their workstation, which a frozen villager cannot do. Instead, a frozen villager restocks when a player opens its trades, if all of these are true, as in vanilla:
 
-- Its workstation is within 2 blocks (`restock.workstation-distance`).
+- Its workstation is still there and within 2 blocks (`restock.workstation-distance`). A frozen villager does not notice its workstation being broken, so it stops restocking until the workstation is put back in the same place.
 - It is work time, 2000 to 9000 ticks into the day (`restock.work-hours-only`).
 - At least one of its trades has been used.
-- It has restocked fewer than 2 times today, and if it has restocked once, at least 2400 ticks (2 minutes) have passed since.
+- It has restocked fewer than 2 times today, and if it has restocked once, at least 2400 ticks (2 minutes) have passed since. The count starts again on a new day, or 12000 ticks (10 minutes) after its last restock, so villagers still restock with the daylight cycle off.
 
 The villager's work sound plays at the workstation when it restocks.
 
@@ -125,7 +125,7 @@ Text the server can copy into its rules or FAQ:
 - To turn off a villager's AI anywhere, name it `nobrain` with a name tag. Rename it to turn the AI back on.
 - Villagers you have not traded with yet, unemployed villagers, villagers with a bed and babies keep their AI, so rerolling trades, giving villagers jobs, iron farms and breeders all work.
 - A villager with its AI off will not take a new job or summon golems, so do not use `nobrain` on iron farm or breeder villagers.
-- A frozen villager only restocks when you open its trades while it is within 2 blocks of its workstation during the day.
+- A frozen villager only restocks when you open its trades while it is within 2 blocks of its workstation during the day. Breaking the workstation stops it restocking.
 
 ## Server settings
 

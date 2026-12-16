@@ -3,7 +3,9 @@ package com.nearvanilla.iceCream.modules.villagerOptimisation;
 /**
  * Vanilla's restock limits, for frozen villagers whose AI cannot restock them. A villager restocks
  * at most {@value #MAX_RESTOCKS_PER_DAY} times a day, with the second restock at least {@value
- * #MIN_TICKS_BETWEEN_RESTOCKS} ticks after the first, and only while working.
+ * #MIN_TICKS_BETWEEN_RESTOCKS} ticks after the first, and only while working. The count starts
+ * again on a new day, or {@value #TICKS_TO_RESET} ticks after the last restock, so villagers still
+ * restock when the daylight cycle is off.
  *
  * @author 105hua
  * @version 1.0
@@ -21,6 +23,9 @@ public final class RestockPolicy {
 
   /** The time of day vanilla villagers stop work. */
   public static final long WORK_END = 9000;
+
+  /** The ticks after a restock that start the count again, as in vanilla. */
+  public static final long TICKS_TO_RESET = 12000;
 
   private static final long TICKS_PER_DAY = 24000;
 
@@ -48,7 +53,7 @@ public final class RestockPolicy {
   }
 
   /**
-   * Checks whether a villager may restock now. The count starts again each day.
+   * Checks whether a villager may restock now.
    *
    * @param state how often the villager has restocked
    * @param day the current world day
@@ -56,7 +61,7 @@ public final class RestockPolicy {
    * @return true if the villager may restock
    */
   public static boolean mayRestock(RestockState state, long day, long gameTime) {
-    int restocksToday = state.day() == day ? state.restocksToday() : 0;
+    int restocksToday = restocksToday(state, day, gameTime);
     if (restocksToday == 0) return true;
     return restocksToday < MAX_RESTOCKS_PER_DAY
         && gameTime > state.lastRestockGameTime() + MIN_TICKS_BETWEEN_RESTOCKS;
@@ -71,7 +76,11 @@ public final class RestockPolicy {
    * @return the new state
    */
   public static RestockState afterRestock(RestockState state, long day, long gameTime) {
-    int restocksToday = state.day() == day ? state.restocksToday() : 0;
-    return new RestockState(restocksToday + 1, day, gameTime);
+    return new RestockState(restocksToday(state, day, gameTime) + 1, day, gameTime);
+  }
+
+  private static int restocksToday(RestockState state, long day, long gameTime) {
+    boolean reset = state.day() != day || gameTime > state.lastRestockGameTime() + TICKS_TO_RESET;
+    return reset ? 0 : state.restocksToday();
   }
 }

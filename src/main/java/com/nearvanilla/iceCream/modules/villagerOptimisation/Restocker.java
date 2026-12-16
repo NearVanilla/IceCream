@@ -20,21 +20,26 @@ import org.bukkit.inventory.MerchantRecipe;
 public final class Restocker {
   private final VillagerOptimisationConfig.Restock settings;
   private final FreezeStore store;
+  private final Workstations workstations;
 
   /**
    * Creates the restocker.
    *
    * @param settings how frozen villagers restock
    * @param store where restock counts are kept
+   * @param workstations checks that a villager's workstation is still there
    */
-  public Restocker(VillagerOptimisationConfig.Restock settings, FreezeStore store) {
+  public Restocker(
+      VillagerOptimisationConfig.Restock settings, FreezeStore store, Workstations workstations) {
     this.settings = settings;
     this.store = store;
+    this.workstations = workstations;
   }
 
   /**
-   * Restocks a frozen villager if vanilla would: it must be at its workstation, during work hours
-   * when that setting is on, have used at least one trade, and be within the daily limits.
+   * Restocks a frozen villager if vanilla would: it must be at its workstation, which must still be
+   * there, during work hours when that setting is on, have used at least one trade, and be within
+   * the daily limits.
    *
    * @param villager the frozen villager
    * @return true if the villager restocked
@@ -47,6 +52,7 @@ public final class Restocker {
     Location workstation = jobSite.toCenterLocation();
     double reach = settings.workstationDistance();
     if (villager.getLocation().distanceSquared(workstation) > reach * reach) return false;
+    if (!workstations.isWorkstation(jobSite, villager.getProfession())) return false;
     if (settings.workHoursOnly() && !RestockPolicy.isWorkHours(world.getTime())) return false;
     if (villager.getRecipes().stream().noneMatch(Restocker::isUsed)) return false;
 

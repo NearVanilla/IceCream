@@ -28,6 +28,7 @@ class RestockerTest {
   private static final long WORK_TIME = 4000;
 
   private final FreezeStore store = new FreezeStore("icecream");
+  private boolean workstationThere = true;
   private final Restocker restocker = restocker(true, true);
   private World world;
   private Villager villager;
@@ -60,10 +61,11 @@ class RestockerTest {
     when(world.getGameTime()).thenReturn(gameTime);
   }
 
-  private static Restocker restocker(boolean enabled, boolean workHoursOnly) {
+  private Restocker restocker(boolean enabled, boolean workHoursOnly) {
     return new Restocker(
         new VillagerOptimisationConfig.Restock(enabled, 2.0, workHoursOnly),
-        new FreezeStore("icecream"));
+        new FreezeStore("icecream"),
+        (jobSite, profession) -> workstationThere && profession == Villager.Profession.LIBRARIAN);
   }
 
   @Test
@@ -111,6 +113,21 @@ class RestockerTest {
   @Test
   void noRestockWithoutAWorkstation() {
     when(villager.getMemory(MemoryKey.JOB_SITE)).thenReturn(null);
+
+    assertFalse(restocker.tryRestock(villager));
+  }
+
+  @Test
+  void noRestockOnceTheWorkstationIsBroken() {
+    workstationThere = false;
+
+    assertFalse(restocker.tryRestock(villager));
+    verify(villager, never()).restock();
+  }
+
+  @Test
+  void noRestockWhenTheWorkstationIsForAnotherProfession() {
+    when(villager.getProfession()).thenReturn(Villager.Profession.FARMER);
 
     assertFalse(restocker.tryRestock(villager));
   }

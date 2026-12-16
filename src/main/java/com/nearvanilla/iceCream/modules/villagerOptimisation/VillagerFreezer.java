@@ -58,12 +58,10 @@ public final class VillagerFreezer {
     if (current == FreezeReason.NAME_TAG && config.isTrigger(villager.customName())) {
       return FreezeReason.NAME_TAG;
     }
-    if (config.autoFreeze()
-        && !config.exemptions().skips(villager)
-        && confinement.isConfined(villager)) {
-      return FreezeReason.CONFINED;
-    }
-    return null;
+    if (!config.autoFreeze() || config.exemptions().skips(villager)) return null;
+    // Next to an unloaded chunk the check cannot run without loading it, so the state stays.
+    if (!confinement.canCheck(villager)) return current == FreezeReason.CONFINED ? current : null;
+    return confinement.isConfined(villager) ? FreezeReason.CONFINED : null;
   }
 
   /**

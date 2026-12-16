@@ -64,7 +64,7 @@ public class VillagerOptimisationModule implements Module {
             config,
             store,
             freezer,
-            new Restocker(config.restock(), store),
+            new Restocker(config.restock(), store, Workstations.pointsOfInterest()),
             task -> Bukkit.getScheduler().runTask(IceCream.instance, task));
     IceCream.instance.getServer().getPluginManager().registerEvents(listener, IceCream.instance);
   }

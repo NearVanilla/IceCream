@@ -11,6 +11,7 @@ import com.nearvanilla.iceCream.modules.spectator.events.SpectatorAdvancementCri
 import com.nearvanilla.iceCream.modules.spectator.events.SpectatorPlayerAdvancementDoneEvent;
 import com.nearvanilla.iceCream.modules.spectator.events.SpectatorPlayerJoinEvent;
 import com.nearvanilla.iceCream.modules.spectator.events.SpectatorPlayerQuitEvent;
+import com.nearvanilla.iceCream.modules.spectator.events.SpectatorPlayerRegisterChannelEvent;
 import com.nearvanilla.iceCream.modules.spectator.events.SpectatorPrivateMessageCommandEvent;
 import com.nearvanilla.iceCream.modules.spectator.events.SpectatorTabCompleteEvent;
 import org.bukkit.NamespacedKey;
@@ -76,6 +77,10 @@ public class SpectatorModule implements Module {
         .getServer()
         .getPluginManager()
         .registerEvents(new SpectatorPlayerQuitEvent(), IceCream.instance);
+    IceCream.instance
+        .getServer()
+        .getPluginManager()
+        .registerEvents(new SpectatorPlayerRegisterChannelEvent(), IceCream.instance);
     IceCream.instance
         .getServer()
         .getPluginManager()

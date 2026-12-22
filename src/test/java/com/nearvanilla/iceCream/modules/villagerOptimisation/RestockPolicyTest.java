@@ -46,6 +46,22 @@ class RestockPolicyTest {
   }
 
   @Test
+  void newDayComesWithTheDateOrLongAfterTheLastRestock() {
+    RestockState once = new RestockState(1, 3, 10_000);
+
+    assertFalse(RestockPolicy.isNewDay(once, 3, 22_000));
+    assertTrue(RestockPolicy.isNewDay(once, 3, 22_001));
+    assertTrue(RestockPolicy.isNewDay(once, 4, 10_001));
+  }
+
+  @Test
+  void restocksNotUsedAreMissedDemandUpdates() {
+    assertEquals(2, RestockPolicy.missedDemandUpdates(new RestockState(0, 3, 500)));
+    assertEquals(1, RestockPolicy.missedDemandUpdates(new RestockState(1, 3, 500)));
+    assertEquals(0, RestockPolicy.missedDemandUpdates(new RestockState(2, 3, 500)));
+  }
+
+  @Test
   void afterRestockCountsUpWithinADay() {
     assertEquals(
         new RestockState(1, 3, 500), RestockPolicy.afterRestock(RestockState.NONE, 3, 500));

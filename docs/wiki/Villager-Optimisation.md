@@ -6,7 +6,7 @@ A villager whose AI is off is called "frozen" below. Under the hood this is Pape
 
 ## What a frozen villager still does
 
-- Trades with players, with the same trades and prices.
+- Trades with players, with the same trades. Prices rise with demand and fall again as in vanilla (see Prices).
 - Restocks its trades, following vanilla's rules (see Restocking).
 - Levels up and unlocks new trades after trading, as vanilla does this outside the AI.
 - Can be pushed, hurt, killed and turned into a zombie villager.
@@ -63,6 +63,17 @@ Vanilla villagers restock while they work at their workstation, which a frozen v
 - It has restocked fewer than 2 times today, and if it has restocked once, at least 2400 ticks (2 minutes) have passed since. The count starts again on a new day, or 12000 ticks (10 minutes) after its last restock, so villagers still restock with the daylight cycle off.
 
 The villager's work sound plays at the workstation when it restocks.
+
+### Prices
+
+As in vanilla, a trade's price goes up when it restocks after heavy use, and comes back down over the following days if nobody uses it. Vanilla lowers prices when a villager starts work on a new day. For frozen villagers, the check that runs every 30 seconds (`scan-interval-seconds`) does this once a day instead, or when a player opens the trades if that comes first:
+
+- It needs the same things as a restock: `restock.enabled`, the workstation within reach and work time. If the villager's trades are open, it waits until they are closed.
+- It refills the villager's trades and lowers their demand, by more if the villager restocked less the day before. A villager that restocked twice the day before is left as it is. This does not count as one of the day's 2 restocks.
+- Only days the villager is loaded count, as in vanilla. After several days unloaded, prices drop by one day's worth.
+- With the daylight cycle off, it happens 12000 ticks after the last restock or price drop.
+
+One difference from vanilla remains. A vanilla villager restocks used trades by itself the same day, which raises their demand. A frozen villager whose trades are not opened again that day has them refilled the next day without the rise, so its prices can end up lower than in vanilla.
 
 ## Turning the module off
 
@@ -145,7 +156,8 @@ Text the server can copy into its rules or FAQ:
 - To turn off a villager's AI anywhere, name it `nobrain` with a name tag. Rename it to turn the AI back on.
 - Villagers you have not traded with yet, unemployed villagers, villagers with a bed and babies keep their AI, so rerolling trades, giving villagers jobs, iron farms and breeders all work.
 - A villager with its AI off will not take a new job or summon golems, so do not use `nobrain` on iron farm or breeder villagers.
-- A frozen villager only restocks when you open its trades while it is within 2 blocks of its workstation during the day. Breaking the workstation stops it restocking.
+- A frozen villager restocks when you open its trades while it is within 2 blocks of its workstation during the day. Breaking the workstation stops it restocking.
+- Prices that went up from heavy trading come back down over the next few in-game days if you leave the villager alone, as long as it is loaded and at its workstation.
 
 ## Server settings
 

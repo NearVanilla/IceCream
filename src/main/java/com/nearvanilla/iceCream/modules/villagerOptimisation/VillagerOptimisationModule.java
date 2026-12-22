@@ -42,6 +42,7 @@ public class VillagerOptimisationModule implements Module {
   private VillagerOptimisationConfig config;
   private FreezeStore store;
   private VillagerFreezer freezer;
+  private Restocker restocker;
   private Listener listener;
   private BukkitTask scanTask;
 
@@ -68,7 +69,7 @@ public class VillagerOptimisationModule implements Module {
             config,
             store,
             freezer,
-            new Restocker(config.restock(), store, Workstations.pointsOfInterest()),
+            restocker,
             task -> Bukkit.getScheduler().runTask(IceCream.instance, task));
     IceCream.instance.getServer().getPluginManager().registerEvents(listener, IceCream.instance);
   }
@@ -141,6 +142,7 @@ public class VillagerOptimisationModule implements Module {
   private boolean start() {
     try {
       freezer = new VillagerFreezer(config, store, new Confinement(Terrain.collisionShapes()));
+      restocker = new Restocker(config.restock(), store, Workstations.pointsOfInterest());
       registerEvents();
       long interval = (long) config.scanIntervalSeconds() * TICKS_PER_SECOND;
       scanTask =
@@ -154,11 +156,15 @@ public class VillagerOptimisationModule implements Module {
     }
   }
 
-  /** Checks every loaded villager in every world. */
+  /**
+   * Checks every loaded villager in every world, and lowers the prices of frozen villagers' unused
+   * trades when a new day starts.
+   */
   private void scan() {
     for (World world : Bukkit.getWorlds()) {
       for (Villager villager : world.getEntitiesByClass(Villager.class)) {
         freezer.evaluate(villager);
+        if (store.reason(villager) != null) restocker.catchUpDemand(villager);
       }
     }
   }

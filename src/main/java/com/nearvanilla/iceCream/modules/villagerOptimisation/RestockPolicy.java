@@ -79,8 +79,33 @@ public final class RestockPolicy {
     return new RestockState(restocksToday(state, day, gameTime) + 1, day, gameTime);
   }
 
+  /**
+   * Checks whether the restock count starts again: the day has changed, or {@value #TICKS_TO_RESET}
+   * ticks have passed since the last restock.
+   *
+   * @param state how often the villager has restocked
+   * @param day the current world day
+   * @param gameTime the current game time, in ticks
+   * @return true if the count starts again
+   */
+  public static boolean isNewDay(RestockState state, long day, long gameTime) {
+    return state.day() != day || gameTime > state.lastRestockGameTime() + TICKS_TO_RESET;
+  }
+
+  /**
+   * Works out how many demand updates a villager missed by the end of the day it last restocked.
+   * Vanilla updates demand once for each of the day's {@value #MAX_RESTOCKS_PER_DAY} restocks, and
+   * makes up for the restocks a villager did not need when the next day starts, which is what
+   * lowers the prices of trades nobody uses.
+   *
+   * @param state how often the villager had restocked
+   * @return the missed demand updates
+   */
+  public static int missedDemandUpdates(RestockState state) {
+    return Math.max(0, MAX_RESTOCKS_PER_DAY - state.restocksToday());
+  }
+
   private static int restocksToday(RestockState state, long day, long gameTime) {
-    boolean reset = state.day() != day || gameTime > state.lastRestockGameTime() + TICKS_TO_RESET;
-    return reset ? 0 : state.restocksToday();
+    return isNewDay(state, day, gameTime) ? 0 : state.restocksToday();
   }
 }
